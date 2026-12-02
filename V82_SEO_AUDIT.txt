@@ -1,13 +1,13 @@
-INRISHI MAIN V81 SEO AUDIT
+INRISHI MAIN V82 SEO AUDIT
 
 Status: PASS
 Date: 2026-11-19
 
-External finding before V81:
+External finding before V82:
 - Brand search for INRISHI did not reliably surface www.inrishi.in.
 - Unrelated Ishi/INRISHI results dominated generic search results.
 
-V81 fixes:
+V82 fixes:
 - Strong INRISHI PRIVATE LIMITED entity signals.
 - Focused titles/descriptions for brand + four commercial service pages.
 - Organization, WebSite, Service and BreadcrumbList structured data.
@@ -18,6 +18,6 @@ V81 fixes:
 - Legacy low-priority service URLs removed from sitemap and marked noindex in source.
 - Private Admin/Customer routes remain excluded from search.
 - GTM-WSCMN3T2 preserved.
-- Backend contract remains 64.0.0.
+- Backend contract remains 65.0.0.
 
 Important: SEO implementation improves eligibility and relevance; Google decides crawl/index/ranking timing.

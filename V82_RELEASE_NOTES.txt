@@ -1,0 +1,15 @@
+INRISHI MAIN / ADMIN V82 — PORTAL PRODUCTION RECOVERY
+
+Frontend: 82.0.0
+Backend contract: 65.0.0
+
+Production changes
+- Admin Control Center Partner/Customer records are normalized before rendering.
+- Per-tab render boundary prevents one malformed legacy record from blanking the entire workspace.
+- Admin snapshots are section-scoped to reduce unnecessary Apps Script sheet reads and UI latency.
+- Partner/Customer/Project/Incentive arrays are defensive against incomplete historical records.
+- Per-tab cache is used for instant navigation while the selected section silently refreshes.
+- Selected Admin section remains encoded in the URL hash.
+- New section headings make navigation context explicit.
+- V81 strict-route, custom-404 and V80 SEO/AEO/GEO/Product SEO protections remain intact.
+- Main GTM remains GTM-WSCMN3T2.

@@ -8,4 +8,4 @@ ok(map.includes("/about-inrishi")&&map.includes("/industries")&&robots.includes(
 ok(robots.includes("OAI-SearchBot")&&llms.includes("canonical website")||llms.includes("Canonical website"),"AI ENGINE gate failed");
 ok(svc.includes("SeoServiceSections")&&svc.includes("starting price")||svc.includes("public starting price"),"PRODUCT SEO gate failed");
 if(fail.length){console.error(fail.map(x=>`ERROR: ${x}`).join("\n"));process.exit(1)}
-console.log("V81 five-layer search coverage passed: On-page SEO, GEO, SEO, AI/AEO, Product SEO.");
+console.log("V82 five-layer search coverage passed: On-page SEO, GEO, SEO, AI/AEO, Product SEO.");

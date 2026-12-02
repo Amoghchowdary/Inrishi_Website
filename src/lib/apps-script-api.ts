@@ -13,7 +13,7 @@ function isTrustedAppsScriptOrigin(origin:string){
 }
 
 type Role="public"|"customer"|"admin";
-const KEYS={customer:"inrishi-v64-customer-session",admin:"inrishi-v64-admin-session"} as const;
+const KEYS={customer:"inrishi-v65-customer-session",admin:"inrishi-v65-admin-session"} as const;
 function currentRole():Role{
   if(typeof window==="undefined")return"public";
   const p=location.pathname;

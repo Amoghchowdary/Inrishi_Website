@@ -1,7 +1,7 @@
-INRISHI MAIN V81 — HIGH-SKILL SEARCH ACQUISITION RELEASE
+INRISHI MAIN V82 — HIGH-SKILL SEARCH ACQUISITION RELEASE
 
-Frontend: 81.0.0
-Backend contract: 64.0.0
+Frontend: 82.0.0
+Backend contract: 65.0.0
 Main GTM: GTM-WSCMN3T2
 
 Five-layer search program:
