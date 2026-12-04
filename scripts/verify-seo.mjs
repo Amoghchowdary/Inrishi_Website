@@ -17,4 +17,4 @@ need(llms.includes("INRISHI PRIVATE LIMITED")&&llms.includes("AI automation")&&l
 need(about.includes("Hyderabad")&&about.includes("Telangana 502307"),"Factual geographic company page missing");
 need(industries.includes("Startups & SMEs")&&industries.includes("Manufacturers & distributors"),"Industry coverage page incomplete");
 for(const [name,src] of [["CRM",crm],["EMS",ems],["AI",ai],["Website",web]]){need(src.includes("COMMON QUESTIONS")||src.includes("SeoServiceSections"),`${name} answer-oriented content missing`);need(src.includes("India")||src.includes("Indian"),`${name} India relevance missing`)}
-if(errors.length){console.error(errors.map(x=>`ERROR: ${x}`).join("\n"));process.exit(1)}console.log("V82 Main SEO gate passed: on-page, geographic/entity, search, AI/AEO and product-intent signals are present.");
+if(errors.length){console.error(errors.map(x=>`ERROR: ${x}`).join("\n"));process.exit(1)}console.log("V83 Main SEO gate passed: on-page, geographic/entity, search, AI/AEO and product-intent signals are present.");
