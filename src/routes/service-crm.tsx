@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SeoServiceSections } from "@/components/seo-service-sections";
-import inrishiLogo from "@/assets/inrishi-public-logo.png";
+import inrishiLogo from "@/assets/inrishi-public-logo.webp";
 import visualArt from "@/assets/product-crm.svg";
 import { siteHref } from "@/lib/site-path";
 

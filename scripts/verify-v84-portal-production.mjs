@@ -12,6 +12,6 @@ need(admin.includes("(snapshot.store.partners??[]).filter"),"Admin Partners must
 need(admin.includes("(snapshot.partnerServiceAccess??[]).filter"),"Admin Partner service access must tolerate missing data.");
 need(control.includes("{section}"),"Admin control service must send section scope.");
 need(store.includes("export function normalizePortalStore"),"Portal store normalizer export missing.");
-need(styles.includes("V83 portal production refinish")&&styles.includes("v83-section-heading"),"V83 portal refinish styles missing.");
+need(styles.includes("V84 portal production refinish")&&styles.includes("v84-section-heading"),"V84 portal refinish styles missing.");
 if(e.length){console.error(e.map(x=>`ERROR: ${x}`).join("\n"));process.exit(1)}
-console.log("V83 Main/Admin portal production gate passed.");
+console.log("V84 Main/Admin portal production gate passed.");

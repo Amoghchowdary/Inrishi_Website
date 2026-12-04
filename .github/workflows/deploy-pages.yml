@@ -1,4 +1,4 @@
-name: Deploy INRISHI Main V83 Production
+name: Deploy INRISHI Main V84 Production
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
         run: npm run preflight
       - name: Prepare GitHub Pages artifact
         run: npm run prepare:pages -- "$SITE_DOMAIN"
-      - name: Verify V83 single-production artifact topology
+      - name: Verify V84 single-production artifact topology
         shell: bash
         run: |
           set -euo pipefail
@@ -83,7 +83,7 @@ jobs:
             sleep 5
           done
           test "$ok" -eq 1 || { echo "Production smoke test failed: deployed page did not return INRISHI HTML with the expected GTM container."; exit 1; }
-          code=$(curl --silent --output /dev/null --write-out "%{http_code}" --max-time 20 "$URL/v83-route-that-must-not-exist")
+          code=$(curl --silent --output /dev/null --write-out "%{http_code}" --max-time 20 "$URL/v84-route-that-must-not-exist")
           test "$code" = "404" || { echo "Expected hard 404 for unknown route, got HTTP $code"; exit 1; }
           for path in services admin customer-login; do
             code=$(curl --silent --output /dev/null --write-out "%{http_code}" --max-time 20 "$URL/$path/")

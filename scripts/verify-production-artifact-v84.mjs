@@ -9,12 +9,15 @@ if(fs.existsSync(dist)){
  }
  for(const rel of ["404.html","inrishi-config.js","favicon.png","inrishi-public-logo.png","v38-cosmic-reference.jpg"])must(fs.existsSync(path.join(dist,rel)),`Production artifact missing: ${rel}`);
  const cfg=fs.existsSync(path.join(dist,"inrishi-config.js"))?fs.readFileSync(path.join(dist,"inrishi-config.js"),"utf8"):"";
- must(cfg.includes('APP_VERSION: "83.0.0"'),"Built runtime config is not V83.");
+ must(cfg.includes('APP_VERSION: "84.0.0"'),"Built runtime config is not V84.");
  must(cfg.includes('SITE_ID: "main"'),"Built runtime site identity is wrong.");
  const four=fs.existsSync(path.join(dist,"404.html"))?fs.readFileSync(path.join(dist,"404.html"),"utf8"):"";
- must(four.includes('var repo="Inrishi_Website"'),"404 route recovery repository identity is wrong.");
+ must(four.includes("404 / INRISHI"),"Terminal Main 404 identity is wrong.");
+ must(four.includes("Page not found."),"Terminal Main 404 message is missing.");
+ must(four.includes("noindex,nofollow,noarchive"),"Terminal Main 404 robots directive is missing.");
+ must(!/location\.replace|\/\?\/|~and~|var repo=|Route recovery|Finding your Inrishi page/i.test(four),"Legacy Main route-recovery logic exists in the built 404 artifact.");
  const assetsDir=path.join(dist,"assets"), assets=fs.existsSync(assetsDir)?fs.readdirSync(assetsDir):[];
  must(assets.some(x=>x.endsWith(".js")),"Compiled JavaScript bundle is missing."); must(assets.some(x=>x.endsWith(".css")),"Compiled CSS bundle is missing.");
 }
 if(errors.length){console.error(errors.map(e=>`ERROR: ${e}`).join("\n"));process.exit(1)}
-console.log("V83 production artifact integrity passed for main.");
+console.log("V84 production artifact integrity passed for main.");

@@ -1,13 +1,13 @@
-INRISHI MAIN V83 SEO AUDIT
+INRISHI MAIN V84 SEO AUDIT
 
 Status: PASS
 Date: 2026-11-19
 
-External finding before V83:
+External finding before V84:
 - Brand search for INRISHI did not reliably surface www.inrishi.in.
 - Unrelated Ishi/INRISHI results dominated generic search results.
 
-V83 fixes:
+V84 fixes:
 - Strong INRISHI PRIVATE LIMITED entity signals.
 - Focused titles/descriptions for brand + four commercial service pages.
 - Organization, WebSite, Service and BreadcrumbList structured data.

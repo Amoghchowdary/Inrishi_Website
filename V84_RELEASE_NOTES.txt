@@ -1,6 +1,6 @@
-INRISHI MAIN / ADMIN V83 — PORTAL PRODUCTION RECOVERY
+INRISHI MAIN / ADMIN V84 — PORTAL PRODUCTION RECOVERY
 
-Frontend: 83.0.0
+Frontend: 84.0.0
 Backend contract: 65.0.0
 
 Production changes
@@ -14,7 +14,14 @@ Production changes
 - V81 strict-route, custom-404 and V80 SEO/AEO/GEO/Product SEO protections remain intact.
 - Main GTM remains GTM-WSCMN3T2.
 
-V83 production compile hotfix
+V84 production compile hotfix
 - Corrects GitHub Actions TS4114 error-boundary override failures.
 - Main/Admin restores the ServicesAdmin implementation required by the Services tab.
 - Adds a dedicated TypeScript hotfix regression gate before production typecheck.
+
+V84 ARTIFACT HOTFIX
+- Replaced stale V83 artifact verifier expectation for legacy 404 route recovery.
+- Production artifact now verifies terminal hard-404 identity, noindex directives, and absence of SPA recovery logic.
+- Backend contract remains 65.0.0.
+- Fixed stale .png logo imports to the shipped .webp asset in public routes.
+- Added a preflight asset-reference gate to block missing @/assets imports before Vite build.

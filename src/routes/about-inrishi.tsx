@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Phone, Sparkles } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
-import inrishiLogo from "@/assets/inrishi-public-logo.png";
+import inrishiLogo from "@/assets/inrishi-public-logo.webp";
 import { siteHref } from "@/lib/site-path";
 
 export const Route=createFileRoute("/about-inrishi")({head:()=>({meta:[

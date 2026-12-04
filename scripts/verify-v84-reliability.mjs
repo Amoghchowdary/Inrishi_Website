@@ -19,4 +19,4 @@ need(control.includes('admin.customer.credentials.resend'),'Customer credential 
 need(control.includes('admin.partner.application.ack.resend'),'Partner acknowledgement resend backend action missing.');
 need(customerLogin.includes('contact')||customerLogin.includes('Admin'),'Customer login recovery guidance missing.');
 if(e.length){console.error(e.map(x=>`ERROR: ${x}`).join('\n'));process.exit(1)}
-console.log('V83 Main/Admin reliability gate passed: legacy Partner data, customer access recovery, email-delivery visibility and cached navigation are locked.');
+console.log('V84 Main/Admin reliability gate passed: legacy Partner data, customer access recovery, email-delivery visibility and cached navigation are locked.');
