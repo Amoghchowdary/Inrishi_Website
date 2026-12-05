@@ -37,28 +37,15 @@ export function ProductVisual({ kind, label }: { kind: ProductVisualKind; label?
   </div>;
 }
 
-export type ProjectTheme = "kathanika" | "sarksh" | "incentify" | "surya";
-
-const previewData: Record<ProjectTheme,{brand:string,kicker:string,headline:string,footer:string}> = {
-  kathanika:{brand:"Kathanika Media",kicker:"MEDIA · CONTENT · DISTRIBUTION",headline:"Building the next generation of media.",footer:"Editorial website · Hyderabad"},
-  sarksh:{brand:"SARKSH GROW",kicker:"FINTECH · PRODUCT EXPERIENCE",headline:"Markets move. Build with clarity.",footer:"Financial product website · Hyderabad"},
-  incentify:{brand:"Incentify",kicker:"ERP · BUSINESS SYSTEMS",headline:"Operations, brought into one system.",footer:"Business software product experience"},
-  surya:{brand:"Surya Survey Solutions",kicker:"SURVEYING · ENGINEERING",headline:"Precision in every measurement.",footer:"Professional services website"},
-};
-
-export function ProjectPreview({theme}:{theme:ProjectTheme}){
-  const x=previewData[theme];
-  return <div className={`v88-project-preview theme-${theme}`} aria-label={`${x.brand} website preview`}>
-    <div className="v88-preview-browser"><span/><span/><span/><small>{theme === "kathanika" ? "kathanika.in" : theme === "sarksh" ? "sarksh.in" : theme === "incentify" ? "incentify.in" : "suryasurveysolutions.in"}</small></div>
-    <div className="v88-preview-body">
-      <p>{x.kicker}</p><h3>{x.headline}</h3>
-      <div className="v88-preview-lines"><i/><i/><i/></div>
-      <div className="v88-preview-ui">
-        <span/><span/><span/>
-      </div>
-      <footer>{x.brand}<small>{x.footer}</small></footer>
+export function LiveProjectPreview({url,domain,name}:{url:string;domain:string;name:string}){
+  return <div className="v89-live-project-preview" aria-label={`${name} live website preview`}>
+    <div className="v89-live-browser"><span/><span/><span/><small>{domain}</small><b>LIVE</b></div>
+    <div className="v89-live-fallback"><strong>{name}</strong><span>{domain}</span></div>
+    <div className="v89-live-frame-wrap">
+      <iframe src={url} title={`${name} live website`} loading="lazy" tabIndex={-1} aria-hidden="true" sandbox="allow-scripts allow-same-origin"/>
     </div>
-  </div>
+    <div className="v89-live-shade"/>
+  </div>;
 }
 
 export function PageVisual({children}:{children?:ReactNode}){

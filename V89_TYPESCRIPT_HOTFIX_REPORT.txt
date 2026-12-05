@@ -1,4 +1,4 @@
-INRISHI V88 TYPESCRIPT PRODUCTION HOTFIX
+INRISHI V89 TYPESCRIPT PRODUCTION HOTFIX
 
 Target: Main/Admin
 Backend contract: 65.0.0 (unchanged)
@@ -16,8 +16,8 @@ Primary corrected source:
 - src/components/admin-workspace.tsx
 
 Verification completed in this environment:
-- V88 dedicated hotfix source gate: PASS
-- All V88 source-level production gates: PASS
+- V89 dedicated hotfix source gate: PASS
+- All V89 source-level production gates: PASS
 - TypeScript transpile/syntax sweep: PASS
 
 Final npm dependency-backed tsc/build remains enforced by GitHub Actions.

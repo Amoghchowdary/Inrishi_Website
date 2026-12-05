@@ -6,31 +6,36 @@ import { loadPortalStore, portalStoreEventName, type PortalStore } from "@/lib/p
 import { submitWebsiteInquiry } from "@/lib/business-api";
 import { PublicHeader } from "@/components/public-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ProductVisual, ProjectPreview } from "@/components/visual-previews";
+import { LiveProjectPreview } from "@/components/visual-previews";
+import heroImage from "@/assets/v89-story-hero.webp";
+import websiteImage from "@/assets/v87-product-website.webp";
+import crmImage from "@/assets/v87-product-crm.webp";
+import emsImage from "@/assets/v87-product-ems.webp";
+import aiImage from "@/assets/v87-product-ai.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "INRISHI | Business Software, CRM, Websites & AI Automation India" },
-    { name: "description", content: "INRISHI builds business websites, CRM, employee-management systems and practical AI automation around real operating workflows for Indian businesses." },
-    { property: "og:title", content: "INRISHI | Business Software & AI Automation" },
-    { property: "og:description", content: "Business software designed around the way your team actually works." },
+    { title: "INRISHI | The Art of Storytelling in Business Technology" },
+    { name: "description", content: "INRISHI turns business requirements into clear digital experiences through premium websites, CRM, employee systems and practical AI automation." },
+    { property: "og:title", content: "INRISHI | The Art of Storytelling" },
+    { property: "og:description", content: "A clear digital story, backed by useful business technology." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ]}), component: Home,
 });
 
 const products = [
-  { id:"website", title:"Business Websites", text:"A premium digital presence built for trust, discovery and enquiries.", price:"₹25,000 + GST", route:"/services/website-design", kind:"website" as const },
-  { id:"crm", title:"CRM", text:"One place for leads, customer conversations, follow-ups and sales visibility.", price:"From ₹15,000 + GST", route:"/services/crm", kind:"crm" as const },
-  { id:"ems", title:"Employee Management", text:"Attendance, leave, employee records and approvals in a cleaner operating flow.", price:"From ₹15,000 + GST", route:"/services/employee-management", kind:"ems" as const },
-  { id:"ai", title:"AI Automation", text:"Remove repetitive work from support, documents and internal business processes.", price:"Custom quotation", route:"/services/ai-business-transformation", kind:"ai" as const },
+  { id:"website", title:"Websites", text:"A digital presence that earns attention, trust and enquiries.", price:"₹25,000 + GST", route:"/services/website-design", image:websiteImage },
+  { id:"crm", title:"CRM", text:"Keep leads, follow-ups and customer context in one clear flow.", price:"From ₹15,000 + GST", route:"/services/crm", image:crmImage },
+  { id:"ems", title:"Employee Management", text:"Bring attendance, leave, records and approvals into one working system.", price:"From ₹15,000 + GST", route:"/services/employee-management", image:emsImage },
+  { id:"ai", title:"AI Automation", text:"Turn repeated business work into dependable automated workflows.", price:"Custom quotation", route:"/services/ai-business-transformation", image:aiImage },
 ];
 
 const projects = [
-  {theme:"kathanika" as const,name:"Kathanika Media",sector:"Media",url:"https://www.kathanika.in/",text:"A content-led media website structured around IPs, audiences, work and business enquiries."},
-  {theme:"sarksh" as const,name:"SARKSH GROW",sector:"FinTech",url:"https://www.sarksh.in/",text:"A product-focused financial technology website built around clarity, product boundaries and market context."},
-  {theme:"incentify" as const,name:"Incentify",sector:"Business Software",url:"https://incentify.in/",text:"A business-software experience spanning product presentation, operational workflows and customer-facing journeys."},
-  {theme:"surya" as const,name:"Surya Survey Solutions",sector:"Engineering Services",url:"https://suryasurveysolutions.in/",text:"A professional surveying website designed around services, project visibility and business enquiries."},
+  {name:"Kathanika Media",sector:"Media",url:"https://www.kathanika.in/",domain:"kathanika.in",text:"A story-led media experience built around IPs, audiences, work and business enquiries."},
+  {name:"SARKSH GROW",sector:"FinTech",url:"https://www.sarksh.in/",domain:"sarksh.in",text:"A finance-first website shaped around clarity, education, product pathways and responsible communication."},
+  {name:"Incentify",sector:"Business Software",url:"https://www.incentify.in/",domain:"incentify.in",text:"A connected ERP product experience that turns operations, accounting and workflows into one understandable system."},
+  {name:"Surya Survey Solutions",sector:"Engineering Services",url:"https://suryasurveysolutions.in/",domain:"suryasurveysolutions.in",text:"A professional services website built around capability, projects, credibility and direct business enquiries."},
 ];
 
 function Home(){
@@ -40,52 +45,42 @@ function Home(){
   const [form,setForm]=useState({name:"",email:"",phone:"",company:"",message:""});
   const [portalConfig,setPortalConfig]=useState<PortalStore|null>(null);
   useEffect(()=>{const sync=()=>setPortalConfig(loadPortalStore());sync();const event=portalStoreEventName();window.addEventListener(event,sync);return()=>window.removeEventListener(event,sync)},[]);
-  useEffect(()=>{const items=Array.from(document.querySelectorAll<HTMLElement>(".v88-reveal"));if(!("IntersectionObserver" in window)){items.forEach(x=>x.classList.add("is-visible"));return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){(entry.target as HTMLElement).classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});items.forEach(x=>observer.observe(x));return()=>observer.disconnect()},[]);
+  useEffect(()=>{const items=Array.from(document.querySelectorAll<HTMLElement>(".v88-reveal"));if(!("IntersectionObserver" in window)){items.forEach(x=>x.classList.add("is-visible"));return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){(entry.target as HTMLElement).classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.1,rootMargin:"0px 0px -4% 0px"});items.forEach(x=>observer.observe(x));return()=>observer.disconnect()},[]);
   const controls=portalConfig?.websiteControls;
   function openInquiry(message=""){setForm(current=>({...current,message:message||current.message}));setInquiryStatus("idle");setInquiryMessage("");setInquiryOpen(true)}
-  async function sendInquiry(event:FormEvent<HTMLFormElement>){event.preventDefault();setInquiryStatus("sending");setInquiryMessage("");try{const requirement=[form.company?`Company: ${form.company}`:"",form.message].filter(Boolean).join("\n\n");const result=await submitWebsiteInquiry({name:form.name,phone:form.phone,email:form.email,requirement,source:"Main website V88"});setInquiryStatus("sent");setInquiryMessage(result.message||"Thank you. The INRISHI team will contact you.");setForm({name:"",email:"",phone:"",company:"",message:""})}catch(cause){setInquiryStatus("error");setInquiryMessage(cause instanceof Error?cause.message:"We could not send your request. Please try again.")}}
+  async function sendInquiry(event:FormEvent<HTMLFormElement>){event.preventDefault();setInquiryStatus("sending");setInquiryMessage("");try{const requirement=[form.company?`Company: ${form.company}`:"",form.message].filter(Boolean).join("\n\n");const result=await submitWebsiteInquiry({name:form.name,phone:form.phone,email:form.email,requirement,source:"Main website V89"});setInquiryStatus("sent");setInquiryMessage(result.message||"Thank you. The INRISHI team will contact you.");setForm({name:"",email:"",phone:"",company:"",message:""})}catch(cause){setInquiryStatus("error");setInquiryMessage(cause instanceof Error?cause.message:"We could not send your request. Please try again.")}}
 
-  return <div className="v88-site-shell">
+  return <div className="v88-site-shell v89-story-site">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     {controls?.announcementEnabled&&controls.announcementText&&<div className="v87-announcement">{controls.announcementText}</div>}
-    <PublicHeader active="home" onPrimaryAction={()=>openInquiry("I would like to discuss a business-software requirement.")} primaryLabel="Book a demo" />
+    <PublicHeader active="home" onPrimaryAction={()=>openInquiry("I would like to discuss a business requirement with INRISHI.")} primaryLabel="Book a demo" />
 
     <main id="main-content" tabIndex={-1}>
-      <section id="top" className="v88-hero v88-reveal">
-        <div className="v88-hero-grid">
-          <div className="v88-hero-copy">
-            <p className="v88-eyebrow">BUSINESS SOFTWARE · AUTOMATION · AI</p>
-            <h1>Build the digital system your business actually needs.</h1>
-            <p className="v88-lead">INRISHI designs websites, CRM, employee systems and practical AI automation around the way your business already works.</p>
-            <div className="v88-actions"><button className="v88-glow-button" onClick={()=>openInquiry("I want to discuss my business requirement with INRISHI.")}>Discuss your requirement</button><a className="v88-quiet-button" href={siteHref("/sample-work")}>See our experience</a></div>
-          </div>
-          <div className="v88-hero-visual"><ProductVisual kind="system" label="INRISHI connected business software environment"/></div>
+      <section id="top" className="v89-hero v88-reveal">
+        <div className="v89-hero-copy">
+          <h1>The Art of Storytelling.</h1>
+          <p className="v89-hero-line">We turn business ideas into digital experiences people can understand, trust and remember.</p>
+          <div className="v88-actions"><button className="v88-glow-button" onClick={()=>openInquiry("I want INRISHI to understand my business and shape the right digital experience.")}>Start a conversation</button><a className="v88-quiet-button" href={siteHref("/sample-work")}>See our work</a></div>
         </div>
-        <div className="v88-hero-strip">{products.map(product=><a key={product.id} href={siteHref(product.route)}><strong>{product.title}</strong><span>{product.text}</span></a>)}</div>
+        <div className="v89-hero-image-wrap"><img src={heroImage} alt="A connected digital system evolving from scattered information into one clear business environment" className="v89-hero-image" fetchPriority="high"/></div>
       </section>
 
-      <section id="products" className="v88-section v88-reveal">
-        <div className="v88-section-head"><div><p className="v88-eyebrow">01 / PRODUCTS</p><h2>Start with one problem. Build only what solves it.</h2></div><p>Each INRISHI product can stand alone or connect into a wider operating system as the business grows.</p></div>
-        <div className="v88-product-grid">{products.map(product=><a key={product.id} href={siteHref(product.route)} className="v88-product-card"><ProductVisual kind={product.kind} label={`${product.title} product visualisation`}/><div className="v88-product-copy"><div><h3>{product.title}</h3><p>{product.text}</p></div><small>{product.price}</small></div></a>)}</div>
+      <section id="products" className="v89-section v88-reveal">
+        <div className="v89-section-intro"><p>WHAT WE BUILD</p><h2>Four useful layers. One business story.</h2><span>Start with the problem that matters now. Connect the next layer only when it earns its place.</span></div>
+        <div className="v89-product-grid">{products.map(product=><a key={product.id} href={siteHref(product.route)} className="v89-product-card"><div className="v89-product-image"><img src={product.image} alt={`${product.title} by INRISHI`} loading="lazy"/></div><div className="v89-product-copy"><div><h3>{product.title}</h3><p>{product.text}</p></div><small>{product.price}</small></div></a>)}</div>
       </section>
 
-      <section className="v88-section v88-reveal">
-        <div className="v88-section-head"><div><p className="v88-eyebrow">02 / HOW WE BUILD</p><h2>Understand the work before adding the software.</h2></div><p>We map the current process first, then design the smallest useful system and extend it only when the next layer has a clear purpose.</p></div>
-        <div className="v88-process"><article><span>01</span><h3>Understand</h3><p>Current workflow, users, friction and business objective.</p></article><article><span>02</span><h3>Design</h3><p>Clear screens, roles, flows and the minimum software needed.</p></article><article><span>03</span><h3>Connect</h3><p>Website, CRM, employee operations and automation where they belong.</p></article><article><span>04</span><h3>Improve</h3><p>Use analytics, feedback and operating data to refine the system after launch.</p></article></div>
+      <section className="v89-story-band v88-reveal">
+        <p>We listen first.</p><h2>Then we turn the work into something people can see, understand and use.</h2><span>No template-first thinking. No unnecessary software. The story starts with the business.</span>
       </section>
 
-      <section id="experience" className="v88-section v88-reveal">
-        <div className="v88-section-head"><div><p className="v88-eyebrow">03 / EXPERIENCE</p><h2>Work that has already gone into production.</h2></div><p>Different businesses need different digital systems. These are selected examples of websites and product experiences INRISHI has worked on.</p></div>
-        <div className="v88-project-grid">{projects.map(project=><a key={project.name} className="v88-project-card" href={project.url} target="_blank" rel="noreferrer"><ProjectPreview theme={project.theme}/><div className="v88-project-copy"><div><small>{project.sector}</small><h3>{project.name}</h3><p>{project.text}</p></div><span>Open live site ↗</span></div></a>)}</div>
-        <div className="v88-experience-action"><a href={siteHref("/sample-work")} className="v88-quiet-button">View selected experience</a></div>
+      <section id="experience" className="v89-section v88-reveal">
+        <div className="v89-section-intro"><p>EXPERIENCE</p><h2>Experience is what we have already built.</h2><span>These are live businesses—not concept screens. Open them, explore them and see how each digital story changes with the business behind it.</span></div>
+        <div className="v89-project-grid">{projects.map(project=><a key={project.name} className="v89-project-card" href={project.url} target="_blank" rel="noreferrer"><LiveProjectPreview url={project.url} domain={project.domain} name={project.name}/><div className="v89-project-copy"><small>{project.sector}</small><h3>{project.name}</h3><p>{project.text}</p><span>Open live site ↗</span></div></a>)}</div>
+        <div className="v88-experience-action"><a href={siteHref("/sample-work")} className="v88-quiet-button">Explore selected experience</a></div>
       </section>
 
-      <section className="v88-section v88-reveal">
-        <div className="v88-section-head"><div><p className="v88-eyebrow">04 / WHY INRISHI</p><h2>Custom where it matters. Simple where it should be.</h2></div><p>Our job is not to add more software. It is to make the operating layer clearer, easier to manage and ready to evolve.</p></div>
-        <div className="v88-principles"><article><strong>Built around the workflow</strong><p>Scope starts with how the business operates, not a fixed module list.</p></article><article><strong>Designed to evolve</strong><p>Start focused and add capability when the next requirement is real.</p></article><article><strong>Measured after launch</strong><p>Analytics, search performance and user behaviour feed the next improvement cycle.</p></article></div>
-      </section>
-
-      <section className="v88-final v88-reveal"><div><p className="v88-eyebrow">READY WHEN YOU ARE</p><h2>Tell us what is slowing the business down.</h2><p>We will identify the right digital layer, the right scope and the right next step.</p></div><button className="v88-glow-button" onClick={()=>openInquiry("I want to discuss a business problem and the right software approach.")}>Talk to INRISHI</button></section>
+      <section className="v89-final v88-reveal"><div><p>YOUR NEXT CHAPTER</p><h2>Tell us what the business needs to become.</h2><span>We will start with the story, then design the right digital layer around it.</span></div><button className="v88-glow-button" onClick={()=>openInquiry("I want to discuss the next digital chapter for my business.")}>Talk to INRISHI</button></section>
     </main>
 
     <SiteFooter />

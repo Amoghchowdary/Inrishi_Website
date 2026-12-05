@@ -1,21 +1,21 @@
-# V88 image sources
+# V89 image and visual sources
 
-V88 uses locally bundled INRISHI-generated visual assets only on the redesigned public Main and Partner sites.
+V89 uses a mix of locally bundled INRISHI-generated visual assets and live previews of websites already delivered by INRISHI.
 
-Public design rules:
-- No human imagery.
-- No galaxy/cosmic imagery.
-- No icon-led product tiles.
-- Product and metaverse visuals are locally bundled WebP assets.
-- Background uses a subtle navy technical pattern.
+## Local visual assets
+- `v89-story-hero.webp` — generated for V89 as a premium abstract business-story visual; no humans, logos or readable text.
+- `v87-product-website.webp` — Website product visual.
+- `v87-product-crm.webp` — CRM product visual.
+- `v87-product-ems.webp` — Employee Management product visual.
+- `v87-product-ai.webp` — AI Automation product visual.
+- `v87-background-pattern.webp` — subtle navy technical background texture.
 
-V88 generated assets:
-- `v87-hero.webp`
-- `v87-experience.webp`
-- `v87-product-website.webp`
-- `v87-product-crm.webp`
-- `v87-product-ems.webp`
-- `v87-product-ai.webp`
-- `v87-background-pattern.webp`
+## Experience previews
+Experience does not use fabricated browser screenshots. The preview component lazy-loads the live production websites inside a non-interactive preview frame and provides a branded fallback if the remote site blocks framing.
 
-Partner operational screenshots (`partner-approval-control.webp`, `partner-admin-chat.webp`, `partner-approval-email.webp`) remain local production assets.
+- https://www.kathanika.in/
+- https://www.sarksh.in/
+- https://www.incentify.in/
+- https://suryasurveysolutions.in/
+
+Public design rules remain: no human imagery, no galaxy/cosmic imagery, no icon-led product tiles.

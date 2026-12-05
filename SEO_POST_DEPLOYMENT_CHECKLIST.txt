@@ -1,4 +1,4 @@
-AFTER V88 IS LIVE
+AFTER V89 IS LIVE
 
 1. Google Search Console -> URL Inspection -> inspect https://www.inrishi.in/ -> Request indexing.
 2. Inspect and request indexing for:

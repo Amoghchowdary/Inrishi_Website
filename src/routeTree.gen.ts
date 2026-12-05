@@ -1,6 +1,6 @@
 /* eslint-disable */
 // @ts-nocheck
-// Inrishi V88 MAIN strict production route tree.
+// Inrishi V89 MAIN strict production route tree.
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
