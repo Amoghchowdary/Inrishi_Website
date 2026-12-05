@@ -1,6 +1,6 @@
-# V87 image sources
+# V88 image sources
 
-V87 uses locally bundled INRISHI-generated visual assets only on the redesigned public Main and Partner sites.
+V88 uses locally bundled INRISHI-generated visual assets only on the redesigned public Main and Partner sites.
 
 Public design rules:
 - No human imagery.
@@ -9,7 +9,7 @@ Public design rules:
 - Product and metaverse visuals are locally bundled WebP assets.
 - Background uses a subtle navy technical pattern.
 
-V87 generated assets:
+V88 generated assets:
 - `v87-hero.webp`
 - `v87-experience.webp`
 - `v87-product-website.webp`

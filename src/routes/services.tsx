@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site-footer";
 import { PublicHeader } from "@/components/public-header";
-import websiteVisual from "@/assets/v87-product-website.webp";
-import crmVisual from "@/assets/v87-product-crm.webp";
-import emsVisual from "@/assets/v87-product-ems.webp";
-import aiVisual from "@/assets/v87-product-ai.webp";
+import { ProductVisual } from "@/components/visual-previews";
 import { siteHref } from "@/lib/site-path";
-export const Route=createFileRoute("/services")({head:()=>({meta:[{title:"AI Automation, CRM, Employee Software & Websites | INRISHI"},{name:"description",content:"Explore INRISHI business software for India: AI automation, CRM, employee management software and business website development, configured around real operating workflows."},{name:"robots",content:"index,follow"}]}),component:ServicesPage});
+
+export const Route=createFileRoute("/services")({head:()=>({meta:[{title:"Business Software, CRM, Employee Systems & AI | INRISHI"},{name:"description",content:"Explore INRISHI business websites, CRM, employee management software and practical AI automation configured around real operating workflows."},{name:"robots",content:"index,follow,max-image-preview:large,max-snippet:-1"}]}),component:ServicesPage});
+
 const items=[
- ["Business Website","website-design","Build trust online with a managed website, domain, hosting, SEO and Google presence.",websiteVisual],
- ["CRM","crm","Bring leads, calls, messages and follow-ups into one customer workflow.",crmVisual],
- ["Employee Management","employee-management","Keep attendance, leave, employee records and approvals in one place.",emsVisual],
- ["AI Automation","ai-business-transformation","Automate repeated support, documents and internal workflows while people stay in control.",aiVisual],
-] as const;
-function ServicesPage(){return <div className="v73-public v87-public v87-public-page relative z-10 min-h-screen"><PublicHeader active="products" /><main className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8"><p className="section-kicker">INRISHI PRODUCTS</p><h1 className="mt-5 max-w-4xl font-display text-5xl font-semibold sm:text-6xl">Start with the business problem. Choose the simplest system that fixes it.</h1><p className="mt-6 max-w-4xl text-lg leading-8 text-muted-foreground">These four products form the public Inrishi offering for Indian businesses. Each system can be configured around the actual workflow.</p><div className="mt-12 grid gap-5 md:grid-cols-2">{items.map(([name,slug,body,visual])=><article key={slug} className="v38-panel v87-tile v87-service-card overflow-hidden p-0"><img src={visual} alt={`${name} visual`}/><div className="p-7"><h2 className="font-display text-2xl font-semibold">{name}</h2><p className="mt-3 text-base leading-7 text-muted-foreground">{body}</p><a className="mt-5 inline-flex items-center gap-2 font-semibold" href={siteHref(`/services/${slug}`)}>Explore {name}</a></div></article>)}</div></main><SiteFooter/></div>}
+ {name:"Business Websites",slug:"website-design",body:"A premium public presence built for trust, discovery, enquiries and measurable improvement.",kind:"website" as const},
+ {name:"CRM",slug:"crm",body:"A clear operating layer for leads, customer conversations, follow-ups and sales visibility.",kind:"crm" as const},
+ {name:"Employee Management",slug:"employee-management",body:"Employee records, attendance, leave and approvals in one structured workflow.",kind:"ems" as const},
+ {name:"AI Automation",slug:"ai-business-transformation",body:"Practical automation for support, documents and repeated internal business work.",kind:"ai" as const},
+];
+
+function ServicesPage(){return <div className="v88-site-shell"><PublicHeader active="products"/><main className="v88-page-main"><section className="v88-page-hero"><p className="v88-eyebrow">PRODUCTS</p><h1>Choose the system that fixes the current business problem.</h1><p>Start focused. Connect products only when the next layer creates a clear operational advantage.</p></section><section className="v88-services-grid">{items.map(item=><a href={siteHref(`/services/${item.slug}`)} className="v88-service-card" key={item.slug}><ProductVisual kind={item.kind} label={`${item.name} visualisation`}/><div><h2>{item.name}</h2><p>{item.body}</p><span>Explore product ↗</span></div></a>)}</section></main><SiteFooter/></div>}

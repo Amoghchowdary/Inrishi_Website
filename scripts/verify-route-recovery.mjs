@@ -6,4 +6,4 @@ for(const r of ["/r/9f2a7c4d6e","/services/books-customization","/services/custo
 if(/location\.replace|\/\?\/|~and~|Finding your Inrishi page|Route recovery/i.test(four+html))errors.push("Legacy SPA route-recovery mechanism still exists.");
 if(!four.includes("404 / INRISHI")||!four.includes("Page not found.")||!four.includes("noindex,nofollow,noarchive"))errors.push("Terminal custom Main 404 is incomplete.");
 for(const f of ["src/routes/r.9f2a7c4d6e.tsx","src/routes/service-books-customization.tsx","src/routes/service-custom-software.tsx","src/routes/service-saas-products.tsx"])if(fs.existsSync(f))errors.push(`Retired source still ships: ${f}`);
-if(errors.length){console.error(errors.map(e=>`ERROR: ${e}`).join("\n"));process.exit(1)}console.log("V87 Main strict-route/terminal-404 gate passed.");
+if(errors.length){console.error(errors.map(e=>`ERROR: ${e}`).join("\n"));process.exit(1)}console.log("V88 Main strict-route/terminal-404 gate passed.");

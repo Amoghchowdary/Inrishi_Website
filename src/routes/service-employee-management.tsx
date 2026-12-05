@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site-footer";
 import { PublicHeader } from "@/components/public-header";
+import { ProductVisual } from "@/components/visual-previews";
 import { SeoServiceSections } from "@/components/seo-service-sections";
-import visualArt from "@/assets/v87-product-ems.webp";
 import { siteHref } from "@/lib/site-path";
 
 export const Route=createFileRoute("/services/employee-management")({head:()=>({meta:[
@@ -13,7 +13,7 @@ export const Route=createFileRoute("/services/employee-management")({head:()=>({
 
 function Page(){
   const includes=["Employee profiles and records","Attendance and leave","Onboarding and documents","Requests and approvals","Payroll-support information","Employee and manager access"];
-  return <div className="v73-public v76-public v87-public-page relative z-10 min-h-screen"><PublicHeader active="products" /><main className="mx-auto max-w-[1200px] px-5 py-16"><p className="section-kicker">INRISHI / EMPLOYEE MANAGEMENT INDIA</p><h1 className="mt-5 max-w-4xl font-display text-5xl font-semibold sm:text-6xl">Employee management software for growing teams</h1><p className="mt-6 max-w-4xl text-lg leading-8 text-muted-foreground">Organise employee records, attendance, leave, onboarding, documents and approvals in one controlled system instead of scattered sheets and messages.</p><img src={visualArt} alt="INRISHI employee management software for attendance leave records and approvals" className="v76-service-hero mt-10"/><section className="v38-panel v76-tile mt-10 p-7"><h2 className="font-display text-3xl font-semibold">What the employee system can include</h2><div className="mt-6 grid gap-3 md:grid-cols-2">{includes.map(x=><div key={x} className="flex gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-white"><span className="v87-list-marker" aria-hidden="true">—</span><span>{x}</span></div>)}</div><p className="mt-6 text-sm text-muted-foreground">The final EMS workflow is configured around employee roles, attendance rules, approvals, reporting needs and the operating structure of the organisation.</p></section>
+  return <div className="v88-site-shell"><PublicHeader active="products"/><main className="v88-service-main"><section className="v88-service-hero"><div><p className="v88-eyebrow">INRISHI / EMPLOYEE MANAGEMENT</p><h1>Give growing teams one clear employee operating system</h1><p>Organise employee records, attendance, leave, onboarding, documents and approvals in one controlled system instead of scattered sheets, registers and messages.</p></div><ProductVisual kind="ems" label="Give growing teams one clear employee operating system visualisation"/></section><section className="v88-service-panel"><h2 className="v88-service-panel-title">What the employee system can include</h2><div className="v88-service-includes">{includes.map(x=><div key={x} className="v88-service-include"><span className="v87-list-marker" aria-hidden="true">—</span><span>{x}</span></div>)}</div><p className="v88-service-note">The final EMS workflow is configured around employee roles, attendance rules, approvals, reporting needs and the operating structure of the organisation.</p></section>
   <SeoServiceSections
     audience={["Startups building formal people operations","SMEs with attendance and leave complexity","Manufacturers with shift-based employee records","Retail or multi-team businesses","Colleges, institutions and traditional businesses moving away from manual registers"]}
     replaces={["Attendance registers and separate spreadsheets","Leave requests through calls or chat","Scattered employee documents","Manual approval chains","Repeated HR status questions"]}

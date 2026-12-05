@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site-footer";
 import { PublicHeader } from "@/components/public-header";
+import { ProductVisual } from "@/components/visual-previews";
 import { SeoServiceSections } from "@/components/seo-service-sections";
-import visualArt from "@/assets/v87-product-crm.webp";
 import { siteHref } from "@/lib/site-path";
 
 export const Route=createFileRoute("/services/crm")({head:()=>({meta:[
@@ -13,7 +13,7 @@ export const Route=createFileRoute("/services/crm")({head:()=>({meta:[
 
 function Page(){
   const includes=["Lead capture and assignment","Custom sales stages","Follow-up reminders and tasks","Customer conversation history","Proposal and conversion flow","Sales dashboards and reporting"];
-  return <div className="v73-public v76-public v87-public-page relative z-10 min-h-screen"><PublicHeader active="products" /><main className="mx-auto max-w-[1200px] px-5 py-16"><p className="section-kicker">INRISHI / CRM SOFTWARE INDIA</p><h1 className="mt-5 max-w-4xl font-display text-5xl font-semibold sm:text-6xl">CRM software for Indian businesses</h1><p className="mt-6 max-w-4xl text-lg leading-8 text-muted-foreground">Bring leads, calls, messages, follow-ups and customer history into one configurable system so every enquiry has a clear owner and next action.</p><img src={visualArt} alt="INRISHI CRM software interface for lead management and customer follow-up" className="v76-service-hero mt-10"/><section className="v38-panel v76-tile mt-10 p-7"><h2 className="font-display text-3xl font-semibold">What INRISHI CRM can include</h2><div className="mt-6 grid gap-3 md:grid-cols-2">{includes.map(x=><div key={x} className="flex gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-white"><span className="v87-list-marker" aria-hidden="true">—</span><span>{x}</span></div>)}</div><p className="mt-6 text-sm text-muted-foreground">CRM scope, integrations, user roles and commercial terms are confirmed after INRISHI studies the actual sales and customer workflow.</p></section>
+  return <div className="v88-site-shell"><PublicHeader active="products"/><main className="v88-service-main"><section className="v88-service-hero"><div><p className="v88-eyebrow">INRISHI / CRM SOFTWARE</p><h1>Keep every lead, follow-up and customer conversation visible</h1><p>INRISHI CRM brings leads, calls, messages, follow-ups and customer history into one configurable workflow so the team knows what happened, who owns the next action and where the opportunity stands.</p></div><ProductVisual kind="crm" label="Keep every lead, follow-up and customer conversation visible visualisation"/></section><section className="v88-service-panel"><h2 className="v88-service-panel-title">What INRISHI CRM can include</h2><div className="v88-service-includes">{includes.map(x=><div key={x} className="v88-service-include"><span className="v87-list-marker" aria-hidden="true">—</span><span>{x}</span></div>)}</div><p className="v88-service-note">CRM scope, integrations, user roles and commercial terms are confirmed after INRISHI studies the actual sales and customer workflow.</p></section>
   <SeoServiceSections
     audience={["SMEs and growing sales teams","CA firms and professional-service businesses","Manufacturers and distributors managing B2B enquiries","Retail and service businesses with repeat follow-up","Teams moving away from spreadsheets and personal call notes"]}
     replaces={["Scattered lead spreadsheets","Untracked WhatsApp or phone follow-ups","Personal notebooks and reminder lists","Disconnected customer histories","Manual handover between salespeople"]}
