@@ -1,6 +1,6 @@
-# V86 image sources
+# V87 image sources
 
-V86 uses locally bundled INRISHI-generated visual assets only on the redesigned public Main and Partner sites.
+V87 uses locally bundled INRISHI-generated visual assets only on the redesigned public Main and Partner sites.
 
 Public design rules:
 - No human imagery.
@@ -9,13 +9,13 @@ Public design rules:
 - Product and metaverse visuals are locally bundled WebP assets.
 - Background uses a subtle navy technical pattern.
 
-V86 generated assets:
-- `v86-hero.webp`
-- `v86-experience.webp`
-- `v86-product-website.webp`
-- `v86-product-crm.webp`
-- `v86-product-ems.webp`
-- `v86-product-ai.webp`
-- `v86-background-pattern.webp`
+V87 generated assets:
+- `v87-hero.webp`
+- `v87-experience.webp`
+- `v87-product-website.webp`
+- `v87-product-crm.webp`
+- `v87-product-ems.webp`
+- `v87-product-ai.webp`
+- `v87-background-pattern.webp`
 
 Partner operational screenshots (`partner-approval-control.webp`, `partner-admin-chat.webp`, `partner-approval-email.webp`) remain local production assets.

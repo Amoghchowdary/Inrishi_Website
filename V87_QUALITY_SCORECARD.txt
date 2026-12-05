@@ -1,7 +1,7 @@
-INRISHI Main V86 - Production Quality Scorecard
+INRISHI Main V87 - Production Quality Scorecard
 
 Target: 10/10 release discipline
-Frontend: 86.0.0
+Frontend: 87.0.0
 Backend contract: 65.0.0
 
 Gates:
@@ -17,4 +17,4 @@ Gates:
 - Portal/auth/chat regression checks
 - GitHub Pages production artifact verification
 
-V86 is a consolidation release: no backend contract change.
+V87 is a consolidation release: no backend contract change.

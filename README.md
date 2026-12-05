@@ -1,8 +1,8 @@
-# INRISHI Main + Admin V86
+# INRISHI Main + Admin V87
 
 Production frontend for https://www.inrishi.in.
 
-V86 is the minimal metaverse visual redesign built on the V84/V65 production architecture.
+V87 is the minimal metaverse visual redesign built on the V84/V65 production architecture.
 
 ## Public design
 - Plain deep navy background with a minute technical pattern.

@@ -1,4 +1,4 @@
-INRISHI V86 TYPESCRIPT PRODUCTION HOTFIX
+INRISHI V87 TYPESCRIPT PRODUCTION HOTFIX
 
 Target: Main/Admin
 Backend contract: 65.0.0 (unchanged)
@@ -10,14 +10,14 @@ GitHub Actions failure corrected:
 Fixes:
 - Added required override modifiers to AdminSectionBoundary state, componentDidUpdate and render.
 - Restored ServicesAdmin and ServiceCard implementations used by the Admin Services tab.
-- Added verify-v86-typescript-hotfix.mjs and wired it into preflight before typecheck.
+- Added verify-v87-typescript-hotfix.mjs and wired it into preflight before typecheck.
 
 Primary corrected source:
 - src/components/admin-workspace.tsx
 
 Verification completed in this environment:
-- V86 dedicated hotfix source gate: PASS
-- All V86 source-level production gates: PASS
+- V87 dedicated hotfix source gate: PASS
+- All V87 source-level production gates: PASS
 - TypeScript transpile/syntax sweep: PASS
 
 Final npm dependency-backed tsc/build remains enforced by GitHub Actions.

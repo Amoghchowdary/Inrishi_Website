@@ -1,6 +1,6 @@
-INRISHI MAIN V86 — HIGH-SKILL SEARCH ACQUISITION RELEASE
+INRISHI MAIN V87 — HIGH-SKILL SEARCH ACQUISITION RELEASE
 
-Frontend: 86.0.0
+Frontend: 87.0.0
 Backend contract: 65.0.0
 Main GTM: GTM-WSCMN3T2
 
@@ -13,7 +13,6 @@ Five-layer search program:
 
 New crawlable routes:
 - /about-inrishi
-- /industries
 
 Existing priority product routes strengthened:
 - /services/ai-business-transformation

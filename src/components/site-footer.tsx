@@ -1,5 +1,40 @@
-import { useEffect,useState } from "react";
-import { loadPortalStore,portalStoreEventName } from "@/lib/portal-store";
+import { useEffect, useState } from "react";
+import { loadPortalStore, portalStoreEventName } from "@/lib/portal-store";
 import { siteHref } from "@/lib/site-path";
-const office="Plot No. 76, Road No. 9, Sumashaila Township, Isnapur, Patancheru, Hyderabad, Telangana 502307, India";
-export function SiteFooter(){const[show,setShow]=useState(true);useEffect(()=>{const sync=()=>setShow(loadPortalStore().websiteControls.customerLoginVisible);sync();const e=portalStoreEventName();addEventListener(e,sync);return()=>removeEventListener(e,sync)},[]);return <footer className="site-footer v73-footer"><div className="mx-auto grid max-w-[1480px] gap-10 px-5 py-14 md:px-10 lg:grid-cols-[1.2fr_.7fr_.7fr_1fr] lg:px-14"><div><a href={siteHref("/")} className="font-display text-2xl font-semibold tracking-tight">Inrishi.</a><p className="mt-5 max-w-[360px] text-sm leading-[1.8]">AI software for Indian businesses — websites, CRM, employee management and practical automation.</p><p className="mt-5 font-display text-base font-medium">Intelligence inside.</p></div><div><h3 className="font-display text-sm font-semibold">Products</h3><nav className="mt-5 flex flex-col gap-3 text-sm"><a href={siteHref("/#product-website")}>Website</a><a href={siteHref("/#product-crm")}>CRM</a><a href={siteHref("/#product-ems")}>Employee Management</a><a href={siteHref("/#product-ai")}>AI Automation</a></nav></div><div><h3 className="font-display text-sm font-semibold">Company</h3><nav className="mt-5 flex flex-col gap-3 text-sm"><a href={siteHref("/about-inrishi")}>About INRISHI</a><a href={siteHref("/industries")}>Industries</a><a href={siteHref("/sample-work")}>Sample Work</a><a href={siteHref("/contact")}>Contact</a><a href="https://partner.inrishi.in/">Partner Network</a>{show&&<a href={siteHref("/customer-login")} className="inline-flex items-center gap-2">Customer Login</a>}</nav></div><div><h3 className="font-display text-sm font-semibold">Office</h3><p className="mt-5 text-sm leading-[1.8]">{office}</p><div className="mt-5 flex flex-col gap-3 text-sm"><a href="tel:+918341889762" className="inline-flex items-center gap-2">+91 83418 89762</a><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2">Open in Maps</a></div></div></div><div className="border-t border-white/10"><div className="mx-auto flex max-w-[1480px] flex-col gap-3 px-5 py-5 text-xs md:flex-row md:items-center md:justify-between md:px-10 lg:px-14"><span>© {new Date().getFullYear()} Inrishi. All rights reserved.</span><nav className="flex flex-wrap gap-5"><a href={siteHref("/privacy.html")}>Privacy Policy</a><a href={siteHref("/terms.html")}>Terms of Use</a><a href={siteHref("/partner-terms.html")}>Partner Terms</a><a href={siteHref("/contact")} className="inline-flex items-center gap-2">Start a conversation</a></nav></div></div></footer>}
+
+const office = "Plot No. 76, Road No. 9, Sumashaila Township, Isnapur, Patancheru, Hyderabad, Telangana 502307, India";
+
+export function SiteFooter() {
+  const [showLogin, setShowLogin] = useState(true);
+  useEffect(() => {
+    const sync = () => setShowLogin(loadPortalStore().websiteControls.customerLoginVisible);
+    sync();
+    const event = portalStoreEventName();
+    window.addEventListener(event, sync);
+    return () => window.removeEventListener(event, sync);
+  }, []);
+
+  return (
+    <footer className="v87-premium-footer">
+      <div className="v87-footer-glow" aria-hidden="true" />
+      <div className="v87-footer-wrap">
+        <div className="v87-footer-lead">
+          <a href={siteHref("/")} className="v87-brand-lockup" aria-label="INRISHI home">
+            <span className="v87-brand-mark" aria-hidden="true">IR</span>
+            <span className="v87-brand-copy"><strong>INRISHI</strong><small>Intelligence inside.</small></span>
+          </a>
+          <h2>Digital systems built around real business work.</h2>
+          <p>Websites, CRM, employee management and practical AI automation—designed, implemented and refined as one connected digital layer.</p>
+          <a href={siteHref("/contact")} className="v87-glow-button">Start a conversation</a>
+        </div>
+        <div className="v87-footer-columns">
+          <section><h3>Solutions</h3><a href={siteHref("/services/website-design")}>Business Websites</a><a href={siteHref("/services/crm")}>CRM</a><a href={siteHref("/services/employee-management")}>Employee Management</a><a href={siteHref("/services/ai-business-transformation")}>AI Automation</a></section>
+          <section><h3>Explore</h3><a href={siteHref("/services")}>Products</a><a href={siteHref("/sample-work")}>Work</a><a href={siteHref("/about-inrishi")}>About INRISHI</a><a href="https://partner.inrishi.in/">Partner Network</a>{showLogin && <a href={siteHref("/customer-login")}>Customer Login</a>}</section>
+          <section><h3>Contact</h3><a href="tel:+918341889762">+91 83418 89762</a><a href={siteHref("/contact")}>Send a requirement</a><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office)}`} target="_blank" rel="noreferrer">Hyderabad, Telangana</a></section>
+          <section><h3>Legal</h3><a href={siteHref("/privacy.html")}>Privacy Policy</a><a href={siteHref("/terms.html")}>Terms of Use</a><a href={siteHref("/partner-terms.html")}>Partner Terms</a></section>
+        </div>
+      </div>
+      <div className="v87-footer-bottom"><span>© {new Date().getFullYear()} INRISHI. All rights reserved.</span><span>AI software for Indian businesses.</span></div>
+    </footer>
+  );
+}

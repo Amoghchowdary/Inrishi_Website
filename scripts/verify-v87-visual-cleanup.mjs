@@ -15,7 +15,7 @@ function walk(dir){
 }
 walk("src");
 for(const rel of ["src/components/cosmic-environment.tsx","src/assets/v38-cosmic-reference.jpg","src/assets/real-galaxy.png"]){
-  if(fs.existsSync(rel)) errors.push(`${rel} must not exist in V86.`);
+  if(fs.existsSync(rel)) errors.push(`${rel} must not exist in V87.`);
 }
 if(errors.length){console.error(errors.map(e=>`ERROR: ${e}`).join("\n"));process.exit(1)}
-console.log("V86 visual cleanup gate passed: retired galaxy/cosmic source definitions are absent.");
+console.log("V87 visual cleanup gate passed: retired galaxy/cosmic source definitions are absent.");

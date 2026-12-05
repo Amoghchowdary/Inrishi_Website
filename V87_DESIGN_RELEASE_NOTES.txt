@@ -1,4 +1,4 @@
-INRISHI MAIN V86 — MINIMAL METAVERSE REDESIGN
+INRISHI MAIN V87 — MINIMAL METAVERSE REDESIGN
 
 - Plain deep navy base with minute technical background pattern.
 - White public typography.
@@ -10,4 +10,4 @@ INRISHI MAIN V86 — MINIMAL METAVERSE REDESIGN
 - Controlled reveal and image-depth motion with reduced-motion support.
 - V65 backend contract, GTM, strict 404 and V80+ SEO/AEO/GEO preserved.
 
-V86 cleanup: removed all retired galaxy/cosmic CSS selectors, variables, keyframes and legacy source definitions; strict source gate added.
+V87 cleanup: removed all retired galaxy/cosmic CSS selectors, variables, keyframes and legacy source definitions; strict source gate added.

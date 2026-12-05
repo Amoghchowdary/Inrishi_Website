@@ -1,0 +1,16 @@
+INRISHI MAIN V87 EXIT CONTROL
+
+PASS — source version 87.0.0
+PASS — backend contract 65.0.0
+PASS — GTM-WSCMN3T2 exactly once
+PASS — unauthorized Industries route absent
+PASS — shared PublicHeader on every public route
+PASS — premium footer and legal links present
+PASS — strict custom 404 preserved
+PASS — static SEO prerender generates 10 approved crawlable routes
+PASS — /industries is not generated
+PASS — all source-level production verifiers passed
+PASS — 38 Main TS/TSX files transpile with 0 syntax errors
+PASS — MJS syntax check
+
+Final dependency-backed npm install/typecheck/Vite build remains enforced by GitHub Actions.

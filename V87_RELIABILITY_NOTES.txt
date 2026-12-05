@@ -1,5 +1,5 @@
-INRISHI Main + Admin V86 RELIABILITY RELEASE
-Frontend: 86.0.0
+INRISHI Main + Admin V87 RELIABILITY RELEASE
+Frontend: 87.0.0
 Backend contract: 65.0.0
 
 Fixes:
@@ -11,4 +11,4 @@ Fixes:
 - Partner approval email includes brochure + Partner Terms + Privacy + Terms of Use.
 - Customer credential resend/recovery action for Admin.
 - Partner legal pages deployed locally on partner.inrishi.in.
-- GTM and performance optimizations preserved and verified in V86.
+- GTM and performance optimizations preserved and verified in V87.

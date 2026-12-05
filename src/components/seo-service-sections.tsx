@@ -18,21 +18,21 @@ export function SeoServiceSections({ audience, replaces, outcomes, questions, re
           <p className="section-kicker">WHO IT FITS</p>
           <h2 className="mt-3 font-display text-2xl font-semibold text-white">Businesses this solution is designed for</h2>
           <ul className="mt-5 space-y-3 text-sm leading-6 text-white/75">
-            {audience.map((item) => <li key={item} className="flex gap-3"><span className="v86-list-marker" aria-hidden="true">—</span>{item}</li>)}
+            {audience.map((item) => <li key={item} className="flex gap-3"><span className="v87-list-marker" aria-hidden="true">—</span>{item}</li>)}
           </ul>
         </article>
         <article className="v38-panel v76-tile p-7">
           <p className="section-kicker">WHAT IT REPLACES</p>
           <h2 className="mt-3 font-display text-2xl font-semibold text-white">Manual or disconnected work it can simplify</h2>
           <ul className="mt-5 space-y-3 text-sm leading-6 text-white/75">
-            {replaces.map((item) => <li key={item} className="flex gap-3"><span className="v86-list-marker" aria-hidden="true">—</span>{item}</li>)}
+            {replaces.map((item) => <li key={item} className="flex gap-3"><span className="v87-list-marker" aria-hidden="true">—</span>{item}</li>)}
           </ul>
         </article>
         <article className="v38-panel v76-tile p-7">
           <p className="section-kicker">BUSINESS OUTCOME</p>
           <h2 className="mt-3 font-display text-2xl font-semibold text-white">What a better operating flow should improve</h2>
           <ul className="mt-5 space-y-3 text-sm leading-6 text-white/75">
-            {outcomes.map((item) => <li key={item} className="flex gap-3"><span className="v86-list-marker" aria-hidden="true">—</span>{item}</li>)}
+            {outcomes.map((item) => <li key={item} className="flex gap-3"><span className="v87-list-marker" aria-hidden="true">—</span>{item}</li>)}
           </ul>
         </article>
       </section>
@@ -55,7 +55,6 @@ export function SeoServiceSections({ audience, replaces, outcomes, questions, re
         <div className="mt-4 flex flex-wrap gap-3 text-sm">
           <a className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-white" href={siteHref("/services")}>All services</a>
           <a className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-white" href={siteHref("/about-inrishi")}>About INRISHI</a>
-          <a className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-white" href={siteHref("/industries")}>Industries</a>
           {related.map(({ href, label }) => <a key={href} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-white" href={siteHref(href)}>{label}</a>)}
         </div>
       </section>

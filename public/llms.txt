@@ -18,7 +18,6 @@ INRISHI is an India-based AI software company that helps businesses move from ma
 
 ## Company information
 - About INRISHI: https://www.inrishi.in/about-inrishi
-- Industries served: https://www.inrishi.in/industries
 - Services: https://www.inrishi.in/services
 - Sample work: https://www.inrishi.in/sample-work
 - Contact: https://www.inrishi.in/contact
