@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HeadContent, Link, Outlet, createRootRouteWithContext, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { CosmicEnvironment } from "@/components/cosmic-environment";
 import inrishiLogo from "@/assets/inrishi-public-logo.webp";
 
 import { siteHref } from "@/lib/site-path";
@@ -59,16 +58,9 @@ function RootComponent() {
     canonical.href = `${getRuntimeConfig().MAIN_ORIGIN}${pathname === "/" ? "/" : pathname}`;
   }, [pathname]);
 
-  const isWorkspaceRoute =
-    pathname === "/customer-login" ||
-    pathname === "/customer-portal" ||
-    pathname === "/admin" ||
-    false;
-
   return (
     <QueryClientProvider client={queryClient}>
       <HeadContent />
-      {!isWorkspaceRoute && <CosmicEnvironment />}
       <Outlet />
     </QueryClientProvider>
   );

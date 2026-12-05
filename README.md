@@ -1,18 +1,20 @@
-# INRISHI Main + Admin V84
+# INRISHI Main + Admin V86
 
 Production frontend for https://www.inrishi.in.
 
-V84 is the Admin/Customer reliability and portal-UX release paired with Apps Script V65. It preserves the public storytelling direction, optimized media and GTM while fixing the operational failures reported from production.
+V86 is the minimal metaverse visual redesign built on the V84/V65 production architecture.
 
-## V84 fixes
-- Admin Partners view tolerates legacy records with missing arrays instead of rendering a blank panel.
-- Partner and Customer lists are searchable and expose onboarding/login delivery status.
-- Admin can resend Partner application acknowledgements, resend Partner credentials/documents and send/reset Customer credentials.
-- Customer access failures caused by missing historical auth identities have a supported recovery path.
-- Admin workspace uses a cached snapshot with silent refresh for faster navigation.
-- Admin tabs persist in the URL hash; desktop navigation is sticky and mobile navigation is a horizontal sticky scroller.
-- Frontend contract requires Apps Script V65 / 65.0.0 / 74 actions.
-- Main GTM remains GTM-WSCMN3T2.
+## Public design
+- Plain deep navy background with a minute technical pattern.
+- White typography throughout the public experience.
+- Local high-quality WebP visualisations; no public human imagery.
+- Image-led Website, CRM, Employee Management and AI Automation tiles.
+- No galaxy/cosmic runtime and no icon-led public product cards.
+- Restrained cyan glow, controlled reveal motion and reduced-motion support.
 
-## Production rule
-Deploy Apps Script V65 first. V84 GitHub Actions intentionally blocks if the live backend is not 65.0.0.
+## Production preserved
+- Apps Script V65 / backend contract 65.0.0 / 74 actions.
+- Main GTM: GTM-WSCMN3T2.
+- Strict route whitelist and terminal custom 404.
+- SEO/AEO/GEO/product-search architecture.
+- Admin and Customer portal reliability work from V82–V84.
