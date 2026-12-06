@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { siteHref } from "@/lib/site-path";
 import { loadPortalStore, portalStoreEventName } from "@/lib/portal-store";
+import inrishiMark from "@/assets/inrishi-public-logo.webp";
 
 type PublicHeaderProps = {
   active?: "home" | "products" | "experience" | "about" | "contact";
@@ -39,7 +40,7 @@ export function PublicHeader({ active = "home", onPrimaryAction, primaryLabel = 
   return <header className="v88-header">
     <div className="v88-nav-wrap">
       <a href={siteHref("/")} className="v88-brand-lockup" aria-label="INRISHI home">
-        <span className="v88-brand-mark" aria-hidden="true">IR</span>
+        <img className="v90-brand-mark-image" src={inrishiMark} alt="" aria-hidden="true"/>
         <span className="v88-brand-copy"><strong>INRISHI</strong><small>Intelligence inside.</small></span>
       </a>
       <nav className="v88-desktop-nav" aria-label="Main navigation">{nav}</nav>

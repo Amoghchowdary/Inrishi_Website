@@ -1,7 +1,0 @@
-MAIN REPOSITORY
-Commit: V89: refine storytelling homepage and responsive hero
-Body: Make “The Art of Storytelling.” the homepage anchor, remove extra hero chrome, simplify copy, preserve the existing V89 visual, and keep the hero composed full-screen until the mobile breakpoint.
-
-PARTNER REPOSITORY
-Commit: V89: bring Art of Storytelling to Partner Network
-Body: Apply the V89 storytelling language and controlled full-screen responsiveness to the Partner homepage while preserving Partner auth, OTP recovery, registration, leads, payments, earnings and encrypted Admin chat.

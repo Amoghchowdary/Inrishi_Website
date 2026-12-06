@@ -1,21 +1,26 @@
-# V89 image and visual sources
+# V91 image and visual sources
 
-V89 uses a mix of locally bundled INRISHI-generated visual assets and live previews of websites already delivered by INRISHI.
+V91 keeps the approved INRISHI no-human visual direction and uses locally bundled production assets plus live INRISHI project previews.
 
-## Local visual assets
-- `v89-story-hero.webp` — generated for V89 as a premium abstract business-story visual; no humans, logos or readable text.
-- `v87-product-website.webp` — Website product visual.
-- `v87-product-crm.webp` — CRM product visual.
-- `v87-product-ems.webp` — Employee Management product visual.
-- `v87-product-ai.webp` — AI Automation product visual.
-- `v87-background-pattern.webp` — subtle navy technical background texture.
+## Search-crawlable public image assets
+- `public/og-website-development-hyderabad.webp` — social/search preview for the Hyderabad website-development surface.
+- `public/inrishi-website-development-hyderabad.webp` — realistic premium website-development workspace/system visual, no humans.
+- `public/inrishi-crm-system.webp` — realistic CRM interface/system visual, no humans.
+- `public/inrishi-employee-management-system.webp` — realistic EMS interface/system visual, no humans.
+- `public/inrishi-ai-automation-system.webp` — realistic connected AI automation/system-space visual, no humans.
+
+## Bundled UI visual assets
+- `src/assets/v89-story-hero.webp` — storytelling hero visual.
+- `src/assets/v90-product-website.webp`
+- `src/assets/v90-product-crm.webp`
+- `src/assets/v90-product-ems.webp`
+- `src/assets/v90-product-ai.webp`
+- `src/assets/v87-background-pattern.webp`
 
 ## Experience previews
-Experience does not use fabricated browser screenshots. The preview component lazy-loads the live production websites inside a non-interactive preview frame and provides a branded fallback if the remote site blocks framing.
-
 - https://www.kathanika.in/
 - https://www.sarksh.in/
 - https://www.incentify.in/
 - https://suryasurveysolutions.in/
 
-Public design rules remain: no human imagery, no galaxy/cosmic imagery, no icon-led product tiles.
+V91 public design rules: no human imagery; no galaxy/cosmic imagery; real systems/spaces; clean dark/navy background coloration; restrained neon accents and hover motion; desktop/tablet/mobile hardening.

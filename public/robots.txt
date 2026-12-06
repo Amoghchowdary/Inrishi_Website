@@ -1,15 +1,15 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /r/
 Disallow: /customer-login
 Disallow: /customer-portal
+Disallow: /r/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
-Disallow: /r/
 Disallow: /customer-login
 Disallow: /customer-portal
+Disallow: /r/
 
 Sitemap: https://www.inrishi.in/sitemap.xml

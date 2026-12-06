@@ -1,0 +1,21 @@
+import fs from "node:fs";
+const errors=[];const need=(ok,msg)=>{if(!ok)errors.push(msg)};const read=p=>fs.readFileSync(p,"utf8");
+const home=read("src/routes/index.tsx"),css=read("src/styles.css"),root=read("src/routes/__root.tsx"),work=read("src/routes/sample-work.tsx"),visuals=read("src/components/visual-previews.tsx");
+need(home.includes("The Art of Storytelling."),"V90 storytelling hero headline is missing.");
+need(!home.includes("v89-hero-note")&&!home.includes("v89-hero-subline"),"V90 homepage must keep the hero minimal without the old bottom-note or secondary-copy chrome.");
+need(css.includes("@media(max-width:760px){.v89-hero{min-height:auto;display:block}"),"V90 hero must stay composed through tablet widths and only stack deliberately at the mobile breakpoint.");
+need(!home.includes("BUSINESS SOFTWARE · AUTOMATION · AI"),"V90 homepage still exposes the old Business Software · Automation · AI kicker.");
+need(home.includes("v89-hero")&&home.includes("v89-product-grid")&&home.includes("v89-project-grid"),"V90 homepage storytelling layout is incomplete.");
+need(home.includes("LiveProjectPreview")&&work.includes("LiveProjectPreview"),"V90 experience must use live website previews.");
+need(visuals.includes("<iframe")&&visuals.includes("loading=\"lazy\""),"V90 live website preview implementation is missing or not lazy-loaded.");
+need(!/\bProjectPreview\b/.test(home)&&!/\bProjectPreview\b/.test(work),"Fabricated project preview component must not be used in V90 Experience.");
+need(home.includes("v89-story-hero.webp"),"V90 premium storytelling hero image is missing.");
+need(!home.includes("lucide-react")&&!home.includes("images.unsplash.com"),"V90 public homepage must not use icon-led or human stock photography.");
+need(!root.includes("CosmicEnvironment")&&!fs.existsSync("src/components/cosmic-environment.tsx"),"Galaxy/cosmic runtime must remain removed.");
+need(css.includes(".v89-hero")&&css.includes(".v89-live-project-preview")&&css.includes(".v89-story-band"),"V90 storytelling visual system is missing.");
+need(css.includes("prefers-reduced-motion"),"V90 reduced-motion support is missing.");
+for(const p of ["Websites","CRM","Employee Management","AI Automation"])need(home.includes(p),`V90 product story missing: ${p}`);
+for(const p of ["Kathanika Media","SARKSH GROW","Incentify","Surya Survey Solutions"])need(home.includes(p)&&work.includes(p),`V90 production experience missing: ${p}`);
+need(!home.includes('title:"ERP"')&&!home.includes('route:"/services/erp' ),"ERP is exposed as a Main V90 public offering.");
+if(errors.length){console.error(errors.map(e=>`ERROR: ${e}`).join("\n"));process.exit(1)}
+console.log("V90 MAIN storytelling gate passed: minimal Art of Storytelling hero, live project previews, image-led products and current products are locked.");

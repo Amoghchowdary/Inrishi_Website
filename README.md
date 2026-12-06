@@ -1,29 +1,17 @@
-# INRISHI Main + Admin V89
+# INRISHI Main V91
 
-Production frontend for https://www.inrishi.in.
+Production Main-site release focused on Hyderabad website-development search acquisition, indexing readiness, AI-search discoverability, realistic no-human system imagery, and V90 visual continuity.
 
-V89 is the storytelling-led brand release built on the V88/V65 production architecture.
+## V91 search direction
+- Primary buyer page: `/website-development-company-hyderabad`
+- Buyer intent: website development company in Hyderabad; website design company in Hyderabad; “I need to make a website”
+- Technical SEO: canonical metadata, structured data, sitemap/image sitemap, robots controls, internal linking, prerendered public route shells
+- AI discovery: public crawlability for OAI-SearchBot, concise `llms.txt`, clear service/entity facts
+- Private routes remain excluded from public indexing.
+- No ranking, indexing, or AI citation is guaranteed; V91 improves technical eligibility and answer quality.
 
-## Public design
-- Full-viewport 16:9 homepage composition with reduced oversized copy.
-- Hero brand line: `The Art of Storytelling.`
-- Premium, minimal content writing rather than category-heavy marketing copy.
-- Deep navy technical background, white typography and restrained cyan glow.
-- High-quality local WebP visuals for Website, CRM, Employee Management and AI Automation.
-- Experience uses lazy-loaded live previews of delivered websites instead of fabricated screenshot mockups.
-- No public human imagery, galaxy/cosmic runtime or icon-led product tiles.
-- Controlled reveal/image-depth motion with reduced-motion support.
+## Visual continuity
+V91 retains V90's INRISHI brand mark, realistic no-human 1920×1080 service-system imagery, neon accents, hover interactions, and desktop/tablet/mobile hardening.
 
-## Experience
-Selected live work links to:
-- Kathanika Media — https://www.kathanika.in/
-- SARKSH GROW — https://www.sarksh.in/
-- Incentify — https://www.incentify.in/
-- Surya Survey Solutions — https://suryasurveysolutions.in/
-
-## Production preserved
-- Apps Script V65 / backend contract 65.0.0 / 74 actions.
-- Main GTM: GTM-WSCMN3T2.
-- Strict route whitelist and terminal custom 404.
-- SEO/AEO/GEO/product-search architecture.
-- Admin and Customer portal reliability work from V82–V88.
+Frontend: 91.0.0
+Backend contract: 65.0.0

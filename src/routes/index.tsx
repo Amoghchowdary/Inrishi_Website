@@ -8,27 +8,27 @@ import { PublicHeader } from "@/components/public-header";
 import { SiteFooter } from "@/components/site-footer";
 import { LiveProjectPreview } from "@/components/visual-previews";
 import heroImage from "@/assets/v89-story-hero.webp";
-import websiteImage from "@/assets/v87-product-website.webp";
-import crmImage from "@/assets/v87-product-crm.webp";
-import emsImage from "@/assets/v87-product-ems.webp";
-import aiImage from "@/assets/v87-product-ai.webp";
+import websiteImage from "@/assets/v90-product-website.webp";
+import crmImage from "@/assets/v90-product-crm.webp";
+import emsImage from "@/assets/v90-product-ems.webp";
+import aiImage from "@/assets/v90-product-ai.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "INRISHI | The Art of Storytelling in Business Technology" },
-    { name: "description", content: "INRISHI turns business requirements into clear digital experiences through premium websites, CRM, employee systems and practical AI automation." },
-    { property: "og:title", content: "INRISHI | The Art of Storytelling" },
-    { property: "og:description", content: "A clear digital story, backed by useful business technology." },
+    { title: "Website Development Company in Hyderabad | INRISHI" },
+    { name: "description", content: "INRISHI is a website development company in Hyderabad building premium business websites, CRM, employee management systems and practical AI automation with strong responsive and search foundations." },
+    { property: "og:title", content: "INRISHI | Website Development Company in Hyderabad" },
+    { property: "og:description", content: "Premium website development in Hyderabad, backed by CRM, employee systems, AI automation and measurable search foundations." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ]}), component: Home,
 });
 
 const products = [
-  { id:"website", title:"Websites", text:"A digital presence that earns attention, trust and enquiries.", price:"₹25,000 + GST", route:"/services/website-design", image:websiteImage },
-  { id:"crm", title:"CRM", text:"Keep leads, follow-ups and customer context in one clear flow.", price:"From ₹15,000 + GST", route:"/services/crm", image:crmImage },
-  { id:"ems", title:"Employee Management", text:"Bring attendance, leave, records and approvals into one working system.", price:"From ₹15,000 + GST", route:"/services/employee-management", image:emsImage },
-  { id:"ai", title:"AI Automation", text:"Turn repeated business work into dependable automated workflows.", price:"Custom quotation", route:"/services/ai-business-transformation", image:aiImage },
+  { id:"website", title:"Websites", text:"Premium business websites built for attention, trust, enquiries and search discovery.", price:"₹25,000 + GST", route:"/services/website-design", image:websiteImage, alt:"Premium website development workspace by INRISHI in Hyderabad" },
+  { id:"crm", title:"CRM", text:"Keep leads, follow-ups and customer context in one clear flow.", price:"From ₹15,000 + GST", route:"/services/crm", image:crmImage, alt:"CRM sales pipeline and customer dashboard by INRISHI" },
+  { id:"ems", title:"Employee Management", text:"Bring attendance, leave, records and approvals into one working system.", price:"From ₹15,000 + GST", route:"/services/employee-management", image:emsImage, alt:"Employee management system dashboard by INRISHI" },
+  { id:"ai", title:"AI Automation", text:"Turn repeated business work into dependable automated workflows.", price:"Custom quotation", route:"/services/ai-business-transformation", image:aiImage, alt:"AI automation workflow system by INRISHI" },
 ];
 
 const projects = [
@@ -48,7 +48,7 @@ function Home(){
   useEffect(()=>{const items=Array.from(document.querySelectorAll<HTMLElement>(".v88-reveal"));if(!("IntersectionObserver" in window)){items.forEach(x=>x.classList.add("is-visible"));return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){(entry.target as HTMLElement).classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.1,rootMargin:"0px 0px -4% 0px"});items.forEach(x=>observer.observe(x));return()=>observer.disconnect()},[]);
   const controls=portalConfig?.websiteControls;
   function openInquiry(message=""){setForm(current=>({...current,message:message||current.message}));setInquiryStatus("idle");setInquiryMessage("");setInquiryOpen(true)}
-  async function sendInquiry(event:FormEvent<HTMLFormElement>){event.preventDefault();setInquiryStatus("sending");setInquiryMessage("");try{const requirement=[form.company?`Company: ${form.company}`:"",form.message].filter(Boolean).join("\n\n");const result=await submitWebsiteInquiry({name:form.name,phone:form.phone,email:form.email,requirement,source:"Main website V89"});setInquiryStatus("sent");setInquiryMessage(result.message||"Thank you. The INRISHI team will contact you.");setForm({name:"",email:"",phone:"",company:"",message:""})}catch(cause){setInquiryStatus("error");setInquiryMessage(cause instanceof Error?cause.message:"We could not send your request. Please try again.")}}
+  async function sendInquiry(event:FormEvent<HTMLFormElement>){event.preventDefault();setInquiryStatus("sending");setInquiryMessage("");try{const requirement=[form.company?`Company: ${form.company}`:"",form.message].filter(Boolean).join("\n\n");const result=await submitWebsiteInquiry({name:form.name,phone:form.phone,email:form.email,requirement,source:"Main website V91"});setInquiryStatus("sent");setInquiryMessage(result.message||"Thank you. The INRISHI team will contact you.");setForm({name:"",email:"",phone:"",company:"",message:""})}catch(cause){setInquiryStatus("error");setInquiryMessage(cause instanceof Error?cause.message:"We could not send your request. Please try again.")}}
 
   return <div className="v88-site-shell v89-story-site">
     <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -67,7 +67,12 @@ function Home(){
 
       <section id="products" className="v89-section v88-reveal">
         <div className="v89-section-intro"><p>WHAT WE BUILD</p><h2>Four useful layers. One business story.</h2><span>Start with the problem that matters now. Connect the next layer only when it earns its place.</span></div>
-        <div className="v89-product-grid">{products.map(product=><a key={product.id} href={siteHref(product.route)} className="v89-product-card"><div className="v89-product-image"><img src={product.image} alt={`${product.title} by INRISHI`} loading="lazy"/></div><div className="v89-product-copy"><div><h3>{product.title}</h3><p>{product.text}</p></div><small>{product.price}</small></div></a>)}</div>
+        <div className="v89-product-grid">{products.map(product=><a key={product.id} href={siteHref(product.route)} className={`v89-product-card v90-product-card v90-product-${product.id}`}><div className="v89-product-image v90-product-image"><img src={product.image} alt={product.alt} loading="lazy"/></div><div className="v89-product-copy"><div><h3>{product.title}</h3><p>{product.text}</p></div><small>{product.price}</small></div></a>)}</div>
+      </section>
+
+      <section className="v91-search-entry v88-reveal" aria-labelledby="v91-website-hyderabad-title">
+        <div><p>WEBSITE DEVELOPMENT / HYDERABAD</p><h2 id="v91-website-hyderabad-title">Need to make a website?</h2><span>INRISHI builds premium business websites in Hyderabad with responsive UI/UX, technical SEO, analytics, domain, hosting and post-launch refinement.</span></div>
+        <a className="v88-quiet-button" href={siteHref("/website-development-company-hyderabad")}>Website development in Hyderabad →</a>
       </section>
 
       <section className="v89-story-band v88-reveal">

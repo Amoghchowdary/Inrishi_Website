@@ -1,14 +1,18 @@
-AFTER V89 IS LIVE
+AFTER V91 IS LIVE
 
-1. Google Search Console -> URL Inspection -> inspect https://www.inrishi.in/ -> Request indexing.
-2. Inspect and request indexing for:
-   https://www.inrishi.in/services
-   https://www.inrishi.in/services/ai-business-transformation
+1. Google Search Console -> verify www.inrishi.in if not already verified.
+2. Search Console -> Sitemaps -> submit https://www.inrishi.in/sitemap.xml once.
+3. URL Inspection -> request indexing for:
+   https://www.inrishi.in/
+   https://www.inrishi.in/website-development-company-hyderabad
+   https://www.inrishi.in/services/website-design
    https://www.inrishi.in/services/crm
    https://www.inrishi.in/services/employee-management
-   https://www.inrishi.in/services/website-design
-3. Search Console -> Sitemaps -> submit or refresh https://www.inrishi.in/sitemap.xml once.
-4. Confirm Page Indexing shows the public routes as crawlable/indexable.
-5. Confirm URL Inspection reports Google-selected canonical matching the declared www.inrishi.in canonical.
-6. Monitor Performance queries for INRISHI, INRISHI PRIVATE LIMITED, AI automation, CRM software, employee management software and business website development.
-7. Do not repeatedly resubmit unchanged sitemap every day.
+   https://www.inrishi.in/services/ai-business-transformation
+4. Confirm Google-selected canonicals match declared www.inrishi.in canonicals.
+5. Confirm the public image URLs return 200 and are renderable by crawlers.
+6. Verify GTM-WSCMN3T2 and Clarity znosxuzf2f fire on the Main site.
+7. Keep the Google Business Profile name/address/phone/website/services consistent with the site and build genuine review/prominence signals.
+8. Monitor Search Console for Hyderabad website-development queries, impressions, CTR, indexing and Core Web Vitals.
+9. Improve pages from query/performance data; do not create near-duplicate city or keyword doorway pages.
+10. OAI-SearchBot is allowed on public pages; verify the CDN/firewall does not separately block it.

@@ -1,4 +1,8 @@
 import type { ReactNode } from "react";
+import websiteVisual from "@/assets/v90-product-website.webp";
+import crmVisual from "@/assets/v90-product-crm.webp";
+import emsVisual from "@/assets/v90-product-ems.webp";
+import aiVisual from "@/assets/v90-product-ai.webp";
 
 export type ProductVisualKind = "system" | "website" | "crm" | "ems" | "ai";
 
@@ -16,24 +20,17 @@ export function ProductVisual({ kind, label }: { kind: ProductVisualKind; label?
     <div className="v88-system-floor"/>
   </div>;
 
-  return <div className={`v88-product-visual v88-product-${kind}`} role="img" aria-label={label || `${kind} software visualisation`}>
-    <div className="v88-visual-grid"/>
-    {kind === "website" && <>
-      <div className="v88-device"><div className="v88-device-top"><i/><i/><i/></div><div className="v88-site-hero"/><div className="v88-site-copy"><b/><span/><span/></div><div className="v88-site-cards"><i/><i/><i/></div></div>
-      <div className="v88-glass-sheet v88-sheet-1"/><div className="v88-glass-sheet v88-sheet-2"/>
-    </>}
-    {kind === "crm" && <>
-      <div className="v88-dashboard"><div className="v88-dashboard-top"/><div className="v88-dashboard-grid"><div className="v88-chart"><Lines/><Bars/></div><div className="v88-pipeline"><i/><i/><i/><i/></div></div></div>
-      <div className="v88-floating-metric"><strong>+</strong><span/></div>
-    </>}
-    {kind === "ems" && <>
-      <div className="v88-dashboard v88-ems-board"><div className="v88-dashboard-top"/><div className="v88-ems-layout"><div className="v88-calendar">{Array.from({length:20}).map((_,i)=><i key={i} className={i===7||i===12||i===18?"is-on":""}/>)}</div><div className="v88-task-stack"><span/><span/><span/><span/></div></div></div>
-    </>}
-    {kind === "ai" && <>
-      <div className="v88-ai-core"><i/><i/><i/></div>
-      <div className="v88-ai-node n1"/><div className="v88-ai-node n2"/><div className="v88-ai-node n3"/><div className="v88-ai-node n4"/>
-      <div className="v88-ai-link l1"/><div className="v88-ai-link l2"/><div className="v88-ai-link l3"/><div className="v88-ai-link l4"/>
-    </>}
+  const productImages = { website: websiteVisual, crm: crmVisual, ems: emsVisual, ai: aiVisual } as const;
+  const productAlt = {
+    website: "Premium business website development workspace by INRISHI in Hyderabad",
+    crm: "CRM sales and customer pipeline system dashboard by INRISHI",
+    ems: "Employee management system dashboard for attendance records and approvals by INRISHI",
+    ai: "Connected AI automation workflow system linking business tools and data by INRISHI",
+  } as const;
+  return <div className={`v90-product-photo v90-product-photo-${kind}`}>
+    <img src={productImages[kind]} alt={label || productAlt[kind]} loading="lazy" decoding="async"/>
+    <span className="v90-product-photo-shade" aria-hidden="true"/>
+    <span className="v90-product-photo-glow" aria-hidden="true"/>
   </div>;
 }
 
