@@ -1,6 +1,6 @@
-INRISHI MAIN V92 DEPLOYMENT
-Frontend: 92.0.0
+INRISHI MAIN V111 DEPLOYMENT
+Frontend: 111.0.0
 Backend: 65.0.0
-Extract to C:\Users\MYPC\Desktop\InRishi\INRISHI_WEBSITE_V92_MAIN
-Run V92_MAIN_DEPLOY.ps1 in Windows PowerShell 5.1 with Node and Git available.
-See V92_EXIT_CONTROL_REPORT.txt. Git push is not proof of live deployment; verify Actions.
+Extract to C:\Users\MYPC\Desktop\InRishi\INRISHI_WEBSITE_V111_MAIN
+Run V111_MAIN_DEPLOY.ps1 in Windows PowerShell 5.1 with Node and Git available.
+See V111_EXIT_CONTROL_REPORT.txt. Git push is not proof of live deployment; verify Actions.

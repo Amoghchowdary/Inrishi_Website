@@ -1,3 +1,4 @@
+import { initCinematic } from "./cinematic-bridge";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
@@ -12,8 +13,11 @@ declare module "@tanstack/react-router" {
   }
 }
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const mount = document.getElementById("root");
+if (mount) ReactDOM.createRoot(mount).render(
   <React.StrictMode>
     <RouterProvider router={router} />
   </React.StrictMode>,
 );
+
+else if (document.body.dataset.cinematicSite) initCinematic();

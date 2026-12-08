@@ -1,0 +1,77 @@
+import {lightingProfile,applyStudioLighting} from "./lighting.js";
+import {createPaintWipe} from "./paint-wipe.js";
+import {createLoader} from "./loading.js";
+import {daylightAt} from "./day-state.js";
+import "./portfolio-ui.js";
+import {buildRoadside} from './roadside.js';
+import {lightState,lampPhotometry} from './night-state.js';
+import {createVehicleRig} from './steering.js';
+import {motionFrame,clamp,mix} from './motion.js';
+import {createEngineAudio} from './engine-audio.js';
+import {driveState} from './driving.js';
+import {createVFX} from './vfx.js';
+const $=s=>document.querySelector(s);
+const loader=createLoader();
+buildRoadside();
+const audio=createEngineAudio({status:$('#audio-status'),unlock:$('#audio-unlock'),preference:$('#sound-preference')});
+const hero=$('.hero'),stage=$('.hero-stage'),journey=$('.journey'),road=$('.road'),chapters=[...document.querySelectorAll('.road-chapter')];
+const motion=()=>motionFrame({y:scrollY,heroTop:hero.offsetTop,heroHeight:hero.offsetHeight,stage:stage.getBoundingClientRect(),road:road.getBoundingClientRect(),journey:journey.getBoundingClientRect(),vh:innerHeight,navHeight:0});
+let current=motion(),night={values:[],level:0,index:-1},daylight=0,velocity=0,clock=0,last=performance.now(),lastY=scrollY,heat=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+// Scroll, roadside lighting and audio must work even when the GPU is unavailable.
+function experience(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;clock+=dt;const y=scrollY;velocity=mix(velocity,dt?(y-lastY)/dt:0,.16);lastY=y;current=motion();const carY=current.y+current.h*.5;const d=$(".daylight-zone").getBoundingClientRect();daylight=daylightAt({carY,dayTop:d.top,dayBottom:d.bottom,transition:Math.min(280,innerHeight*.36),progress:current.p});document.documentElement.style.setProperty("--daylight",daylight.toFixed(4));
+ night=lightState({carY,centers:chapters.map(c=>{const r=c.getBoundingClientRect();return r.top+r.height/2;}),progress:current.p,range:Math.min(420,Math.max(260,innerHeight*.43))});
+ chapters.forEach((c,i)=>c.style.setProperty('--lit',night.values[i].toFixed(4)));
+ const c=clock%4.6;heat=reduced.matches||(current.p>=.04&&Math.abs(velocity)<8)?0:clamp((Math.exp(-Math.pow((c-.75)/.12,2))+.75*Math.exp(-Math.pow((c-1.03)/.09,2)))*(1-current.p));
+ audio.update({progress:current.p,velocity,heat,visible:current.fade>.12});$('#progress').textContent=String(Math.round(current.chapter*100)).padStart(2,'0')+'%';
+ window.__v111={...(window.__v111||{}),progress:current.p,lightIndex:night.index,lightLevel:night.level,levels:night.values,daylight,audio:audio.state,carY,plate:'91'};requestAnimationFrame(experience);
+}requestAnimationFrame(experience);
+init().catch(showFailure);
+function showFailure(e){loader.fail();console.error('Vehicle initialization:',e);const status=$('#render-status');status.hidden=false;status.textContent='Vehicle renderer error: '+String(e?.message||e).slice(0,180)+'. If WebGL is unavailable, check browser graphics acceleration; otherwise see the developer console.';$('#vehicle-layer').style.visibility='hidden';window.__v111={...window.__v111,ready:false,error:String(e?.message||e)};}
+async function init(){
+ const canvas=$('#vehicle'),layer=$('#vehicle-layer'),status=$('#render-status');
+ const place=m=>{layer.style.width=`${Math.round(m.w)}px`;layer.style.height=`${Math.round(m.h)}px`;layer.style.transform=`translate3d(${m.x}px,${m.y}px,0)`;layer.style.opacity=m.fade;layer.style.visibility=m.fade>.005?'visible':'hidden';};
+ place(motion());
+ // Audio is initialized above, before loading the model.
+ // Avoid a second GL context probe; the locally bundled viewer owns the actual canvas context.
+ const {cx:BabylonViewer,V:Vector3,M:Matrix,bl:DirectionalLight,ao:Quaternion,bC:MaterialPluginBase}=await import('./vendor/index-3iDVoJzw.js');
+ loader.set(3,'Initializing graphics');
+ let details;const viewer=await BabylonViewer.CreateViewerForCanvas(canvas,{engine:'WebGL',antialias:true,adaptToDeviceRatio:false,autoSuspendRendering:false,useRightHandedSystem:true,clearColor:[0,0,0,0],environmentLighting:'auto',environmentSkybox:'',environmentConfig:{intensity:1.12,rotation:.5},cameraAutoOrbit:{enabled:false},shadowConfig:{quality:'none'},postProcessing:{toneMapping:'neutral',exposure:1.05,contrast:1.06,ssao:'disabled'},onInitialized:v=>{details=v}});
+ loader.set(5,'Loading vehicle');
+ await viewer.loadModel(new URL('./models/vehicle-91.glb',import.meta.url).href,{onProgress:e=>loader.transfer(e)});
+ loader.set(95,'Preparing materials');
+ const {scene,camera}=details,engine=scene.getEngine();const drawable=scene.meshes.filter(m=>m.getTotalVertices?.()>0);if(!drawable.length)throw Error('Model loaded without drawable geometry');
+ // A real directional key light illuminates the PBR materials from the active lamp side.
+ const studioLights=scene.lights.map(light=>({light,intensity:light.intensity,specular:light.specular?.asArray()}));
+ if(DirectionalLight.prototype.getClassName?.()!=='DirectionalLight'||typeof Quaternion.RotationAxis!=='function')throw Error('Renderer API mismatch: light or quaternion export');
+ const streetKey=new DirectionalLight('Roadside warm key',new Vector3(-.55,-1,.12),scene);streetKey.diffuse.set(1,.91,.79);streetKey.specular.set(.24,.22,.20);streetKey.intensity=0;
+ camera.detachControl();camera.lowerBetaLimit=.001;camera.upperBetaLimit=Math.PI-.001;camera.lowerRadiusLimit=.01;camera.upperRadiusLimit=100;camera.fov=.64;camera.minZ=.05;camera.maxZ=100;
+ const rig=createVehicleRig(scene,{Vector3,Quaternion});
+ const paints=scene.materials.filter(m=>m.name==='CarPaint_flake'&&m.albedoColor).map(m=>({m,wipe:createPaintWipe(m,MaterialPluginBase)}));if(!paints.length)throw Error('Body paint material not found');
+ // Preserve all imported PBR properties, including carbon clearcoat, glass and the red paint.
+ // Only the body colour shader changes during the existing day/night wipe.
+ let lastDay=-1;
+ const center=new Vector3(0,.635,0);const corners=[];for(const x of [-1.02,1.02])for(const y of [-.015,1.30])for(const z of [-2.32,2.32])corners.push([x,y-.635,z]);
+ const fitRadius=(m)=>{const a=m.alpha,b=m.beta,eye=[Math.cos(a)*Math.sin(b),Math.cos(b),Math.sin(a)*Math.sin(b)],right=[Math.sin(a),0,-Math.cos(a)],up=[-Math.cos(a)*Math.cos(b),Math.sin(b),-Math.sin(a)*Math.cos(b)];const dot=(x,y)=>x.reduce((t,v,i)=>t+v*y[i],0),tan=Math.tan(camera.fov/2),aspect=m.w/m.h;let r=0;for(const q of corners){const d=dot(q,eye);r=Math.max(r,d+Math.abs(dot(q,right))/(tan*aspect*.88),d+Math.abs(dot(q,up))/(tan*.88));}return Math.max(3,r);};
+ const fx=createVFX($('#smoke'),$('#vfx'));let W=0,H=0,renderLast=performance.now(),frame,dt=0,smokeStrength=0,firstRendered=false;
+ // Real-time wheel/disc rig and scroll camera. One loaded model, no swapping scenes.
+ function update(){const now=performance.now();dt=Math.min(.05,Math.max(0,(now-renderLast)/1000));renderLast=now;frame=current;place(frame);const w=Math.round(frame.w),h=Math.round(frame.h);if(w!==W||h!==H){W=w;H=h;engine.resize();fx.resize(w,h);}
+  camera.setTarget(center);camera.alpha=frame.alpha;camera.beta=frame.beta;camera.radius=fitRadius(frame);camera.getViewMatrix(true);
+  const drive=driveState({progress:frame.p,velocity,clock});smokeStrength=drive.smoke;const pose=rig.update({drive,progress:frame.p,dt,reduced:reduced.matches});
+  const roadBlend=clamp((frame.p-.12)/.88),illum=night.level;
+  // Night ambient drops before road entry; the warm source increases only at an active chapter.
+  const lightProfile=lightingProfile({roadBlend,daylight});
+  scene.environmentIntensity=lightProfile.environment;
+  if(Math.abs(daylight-lastDay)>.001||daylight===0&&lastDay!==0||daylight===1&&lastDay!==1){for(const {wipe} of paints)wipe.progress=daylight;lastDay=daylight;}
+  applyStudioLighting(studioLights,lightProfile);
+  const lampOnRight=innerWidth>760&&(night.index<0||chapters[night.index].classList.contains('left'));
+  const lampRect=chapters[night.index]?.getBoundingClientRect();const offset=lampRect?lampRect.top+lampRect.height*.5-(frame.y+frame.h*.5):0;const lighting=lampPhotometry({level:illum*roadBlend*(1-daylight),offsetPx:offset,roadWidthPx:road.getBoundingClientRect().width,lampRight:lampOnRight});
+  streetKey.direction.set(...lighting.direction);streetKey.intensity=lighting.intensity;
+  details.markSceneMutated();window.__v111={...window.__v111,ready:firstRendered,error:null,meshes:drawable.length,riggedNodes:rig.nodeCount,steering:pose,lampDistance:lighting.distance,rearRpm:drive.rpm,slipMps:drive.slipMps,smokeStrength,lightIntensity:streetKey.intensity,environmentIntensity:scene.environmentIntensity,paintMaterials:paints.length,originalMaterialProperties:true,daylight};
+ }
+ let frameFailed=false;
+ scene.onBeforeRenderObservable.add(()=>{if(frameFailed)return;try{update();}catch(e){frameFailed=true;showFailure(e);}});
+ scene.onAfterRenderObservable.add(()=>{if(frameFailed||!frame)return;if(!firstRendered&&scene.isReady()){firstRendered=true;loader.ready();}window.__v111.ready=firstRendered;if(reduced.matches)return;const viewport=camera.viewport.toGlobal(W,H),matrix=scene.getTransformMatrix();const project=(x,y,z)=>{const q=Vector3.Project(new Vector3(x,y,z),Matrix.Identity(),matrix,viewport);return Number.isFinite(q.x)&&Number.isFinite(q.y)&&q.z>=0&&q.z<=1?q:null;};fx.frame({dt,progress:frame.p,heat,smokeStrength,project,visible:frame.fade>.01});});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();showFailure(Error('Graphics context lost'));});
+ loader.set(98,'Rendering vehicle');update();status.hidden=true;
+}

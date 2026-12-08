@@ -1,0 +1,30 @@
+{
+  "opening": {
+    "source": "freesound_community-porsche-105500(1).mp3",
+    "start": 0,
+    "end": 1.22,
+    "loop": false,
+    "note": "Opening rev cue, not a verified starter-motor recording"
+  },
+  "burnout": {
+    "source": "u_logan-porsche-911-sound-452471(1).mp3",
+    "start": 0.75,
+    "end": 6.1,
+    "crossfade": 0.55,
+    "note": "Preserved source but not played in V107"
+  },
+  "driving": {
+    "source": "freesound_community-055919_porsche_911wav-93455.mp3",
+    "start": 2.35,
+    "end": 4.95,
+    "crossfade": 0.4,
+    "note": "Pass-by excerpt; loop approximation, not an onboard sustained recording"
+  },
+  "idle": {
+    "source": "freesound_community-055919_porsche_911wav-93455.mp3",
+    "start": 0.18,
+    "end": 1.45,
+    "crossfade": 0.18,
+    "note": "Quiet homepage exhaust-like bed, edited from pass-by recording; not isolated exhaust audio"
+  }
+}

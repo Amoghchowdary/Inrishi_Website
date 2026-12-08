@@ -14,3 +14,4 @@ jobs:
           node-version: 22
       - run: npm install --include=dev --no-audit --no-fund --strict-peer-deps
       - run: npm run preflight
+      - run: npm run verify:v111-source

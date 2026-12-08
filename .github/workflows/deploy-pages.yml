@@ -1,4 +1,4 @@
-name: Deploy INRISHI Main V92 Production
+name: Deploy INRISHI Main V111 Production
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
         run: npm run preflight
       - name: Prepare GitHub Pages artifact
         run: npm run prepare:pages -- "$SITE_DOMAIN"
-      - name: Verify V92 single-production artifact topology
+      - name: Verify V111 single-production artifact topology
         shell: bash
         run: |
           set -euo pipefail
@@ -53,8 +53,18 @@ jobs:
           ! grep -Eq "location\.replace|/\?/|~and~" dist/404.html
           for p in services about-inrishi sample-work contact admin customer-login customer-portal; do test -f "dist/$p/index.html"; done
           for p in industries services/books-customization services/custom-software services/saas-products r; do test ! -e "dist/$p"; done
-      - name: Verify V92 prepared Pages artifact
+      - name: Verify V111 prepared Pages artifact
         run: npm run verify:v92-pages
+      - name: Verify V111 cinematic source
+        run: npm run verify:v111-source
+      - name: Capture public portfolio screenshots (best effort)
+        timeout-minutes: 4
+        continue-on-error: true
+        run: npm run capture:portfolio
+      - name: Prepare single-page cinematic release
+        run: npm run prepare:cinematic
+      - name: Verify final V111 Pages artifact
+        run: npm run verify:v111-pages
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
       - name: Upload Pages artifact
@@ -81,7 +91,7 @@ jobs:
           ok=0
           for attempt in 1 2 3 4 5 6; do
             if body=$(curl --fail --silent --show-error --location --max-time 20 "$URL/"); then
-              if [[ "$body" == *INRISHI* && "$body" == *GTM-WSCMN3T2* ]]; then ok=1; break; fi
+              if [[ "$body" == *INRISHI* && "$body" == *GTM-WSCMN3T2* && "$body" == *data-cinematic-site* ]]; then ok=1; break; fi
             fi
             sleep 5
           done
@@ -94,10 +104,13 @@ jobs:
           done
           echo "Production smoke test passed with strict 404 topology."
           config=$(curl --fail --silent --show-error --location --max-time 20 "$URL/inrishi-config.js")
-          [[ "$config" == *92.0.0* ]] || { echo "Live V92 runtime missing"; exit 1; }
+          [[ "$config" == *111.0.0* ]] || { echo "Live V111 runtime missing"; exit 1; }
           robots=$(curl --fail --silent --show-error --location --max-time 20 "$URL/robots.txt")
           [[ "$robots" == *OAI-SearchBot* && "$robots" == *sitemap.xml* ]]
           sitemap=$(curl --fail --silent --show-error --location --max-time 20 "$URL/sitemap.xml")
-          [[ "$sitemap" == *website-development-company-hyderabad* ]]
+          [[ "$sitemap" == *terms.html* && "$sitemap" == *privacy.html* ]]
           buyer=$(curl --fail --silent --show-error --location --max-time 20 "$URL/website-development-company-hyderabad/")
-          [[ "$buyer" == *seo-prerender* && "$buyer" == *GTM-WSCMN3T2* ]]
+          [[ "$buyer" == *chapter-local* || "$buyer" == *data-cinematic-site* ]]
+          for p in terms.html privacy.html cinematic/models/vehicle-91.glb; do
+            test "$(curl -I --silent --location --output /dev/null --write-out '%{http_code}' --max-time 20 "$URL/$p")" = 200
+          done

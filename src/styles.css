@@ -75,7 +75,7 @@
   opacity: .34;
   mix-blend-mode: screen;
   filter: saturate(.9) brightness(.72) contrast(1.08);
-  
+
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 60%, rgba(0,0,0,.75) 74%, rgba(0,0,0,.24) 86%, transparent 96%);
   mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 60%, rgba(0,0,0,.75) 74%, rgba(0,0,0,.24) 86%, transparent 96%);
 }
@@ -88,7 +88,7 @@
   height: 190px;
   z-index: 1;
   opacity: .9;
-  
+
   transform-origin: center;
 }
 
@@ -147,7 +147,7 @@
   width: min(38vw, 590px);
   max-width: 590px;
   margin-inline: auto;
-  
+
   transition: transform 180ms ease-out;
   will-change: transform;
 }
@@ -223,7 +223,7 @@
 
 
 @media (max-width: 1000px) {
-  
+
   .real-jupiter-photo { width: clamp(220px, 37vw, 390px); opacity: .26; }
   .real-asteroid-belt { right: -28vw; width: 88vw; opacity: .72; }
   .hero-foreground-wrap { width: min(58vw, 500px); }
@@ -233,7 +233,7 @@
   .public-brand-logo { width: 56px; height: 50px; }
   .section-public-brand-logo { width: 76px; height: 62px; }
   .site-header { background: rgba(1, 7, 13, .76); }
-  
+
   .real-jupiter-photo { right: -22vw; bottom: 4vh; width: 235px; opacity: .19; }
   .real-asteroid-belt { right: -55vw; top: 28vh; width: 126vw; height: 124px; opacity: .55; }
   .hero-stage { min-height: auto; padding-top: 12px; padding-bottom: 48px; }
@@ -243,7 +243,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  
+
   .hero-foreground-wrap { transition: none !important; transform: none !important; }
 }
 
@@ -317,7 +317,7 @@
   width: min(34vw, 520px) !important;
   max-width: 520px !important;
   margin-inline: auto !important;
-  
+
 }
 
 .hero-halo {
@@ -440,7 +440,7 @@
   .hero-stage { min-height: auto !important; padding-top: 14px !important; }
   .hero-foreground-wrap { width: min(82vw, 430px) !important; }
   .hero-foreground-art { max-height: 370px !important; }
-  
+
   .v38-reference-cleanup {
     background:
       linear-gradient(180deg, rgba(1,5,11,.96) 0 64px, rgba(1,5,11,.42) 110px, transparent 165px),
@@ -1105,7 +1105,7 @@ linear-gradient(180deg,#04162c 0%,#031327 42%,#020d1c 100%);background-size:56px
 @media(prefers-reduced-motion:reduce){.v88-reveal{opacity:1!important;transform:none!important;transition:none!important}.v88-product-card,.v88-project-card,.v88-glow-button,.v88-quiet-button{transition:none!important}.v88-product-card:hover,.v88-project-card:hover,.v88-glow-button:hover{transform:none!important}.v88-system-core{animation:none!important}}
 .v88-about-contact{display:flex;align-items:end;justify-content:space-between;gap:34px;margin-top:18px;padding:34px 0 10px;border-top:1px solid rgba(255,255,255,.07)}.v88-about-contact h2{margin:0;font-size:30px}.v88-about-contact p:last-child{max-width:760px;margin:12px 0 0;color:var(--v88-muted);font-size:13px;line-height:1.7}@media(max-width:760px){.v88-about-contact{align-items:flex-start;flex-direction:column}}
 
-/* ========================================================================== 
+/* ==========================================================================
    V89 — The Art of Storytelling
    Full-viewport brand storytelling, real live-project previews and reduced copy.
    ========================================================================== */
@@ -1165,7 +1165,7 @@ linear-gradient(180deg,#04162c 0%,#031327 42%,#020d1c 100%);background-size:56px
 @media(max-width:500px){.v89-product-grid{grid-template-columns:1fr}.v89-live-browser{height:28px}.v89-live-frame-wrap,.v89-live-fallback,.v89-live-shade{top:28px}}
 @media(prefers-reduced-motion:reduce){.v89-product-card,.v89-project-card,.v89-product-image img{transition:none!important}.v89-product-card:hover,.v89-project-card:hover{transform:none!important}.v89-product-card:hover .v89-product-image img{transform:none!important}}
 
-/* ========================================================================== 
+/* ==========================================================================
    V90 — Brand identity, service-image system, responsive hardening
    ========================================================================== */
 :root{--v90-website:89 226 255;--v90-crm:85 145 255;--v90-ems:72 219 169;--v90-ai:168 111 255}
@@ -1239,7 +1239,7 @@ linear-gradient(180deg,#04162c 0%,#031327 42%,#020d1c 100%);background-size:56px
 @media(max-width:420px){.v88-brand-copy strong{font-size:14px}.v88-nav-wrap{padding-inline:13px}.v90-brand-mark-image{width:38px;height:38px}.v89-product-copy h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.v90-product-card::after,.v90-service-card::after,.v90-product-photo-glow{display:none!important}.v90-product-card,.v90-service-card,.v90-product-photo img,.v90-service-page .v88-service-include{transition:none!important;transform:none!important}}
 
-/* ========================================================================== 
+/* ==========================================================================
    V91 — Hyderabad website-search acquisition, AEO/GEO clarity, local UX
    ========================================================================== */
 .v91-search-entry{width:calc(100% - clamp(36px,6vw,96px));max-width:1440px;margin:0 auto clamp(64px,8vw,118px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:clamp(28px,4vw,48px);border:1px solid rgba(89,226,255,.17);border-radius:28px;background:radial-gradient(620px 240px at 12% 0%,rgba(89,226,255,.085),transparent 68%),linear-gradient(135deg,rgba(7,37,68,.88),rgba(3,20,40,.84));box-shadow:0 28px 90px rgba(0,0,0,.22),0 0 44px rgba(89,226,255,.045)}

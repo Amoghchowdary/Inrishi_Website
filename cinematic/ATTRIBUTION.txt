@@ -1,0 +1,11 @@
+Porsche 911 GT3 RS Weissach model by VTDAT23 (https://sketchfab.com/VTDAT23).
+Source: https://sketchfab.com/3d-models/porsche-911-gt3-rs-weissach-549c25c48c474274be5373f1f2fe20a8
+License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Modified by INRISHI: license plate diffuse texture changed to 91; viewer, animation and VFX added. Original model geometry and other textures retained.
+Porsche marks belong to their respective owners; no endorsement implied.
+Audio supplied by user: freesound_community-porsche-105500.mp3; u_logan-porsche-911-sound-452471.mp3. Usage rights not independently verified; local testing only pending confirmation.
+Babylon.js viewer locally bundled from Gradio distribution. See VENDOR_LICENSE.txt.
+
+V104: engine-loop.wav is a level-adjusted, trimmed and crossfaded loop derived from the supplied freesound_community-porsche-105500(1).mp3. No synthesized replacement.
+
+V105: source-opening.mp3 is the user-supplied freesound_community-porsche-105500(1).mp3; source-rev.mp3 is u_logan-porsche-911-sound-452471(1).mp3; source-passby.mp3 is freesound_community-055919_porsche_911wav-93455.mp3. Derived PCM audio cues are trimmed, crossfaded and level-adjusted; see AUDIO_EDITS.json. No additional third-party footage or vehicle assets.

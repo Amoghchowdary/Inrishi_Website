@@ -44,4 +44,4 @@ fs.writeFileSync(path.join(dist,"sitemap.xml"),sitemap);
 const robots=`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /r/\nDisallow: /customer-login\nDisallow: /customer-portal\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /admin\nDisallow: /r/\nDisallow: /customer-login\nDisallow: /customer-portal\n\nSitemap: ${origin}/sitemap.xml\n`;
 fs.writeFileSync(path.join(dist,"robots.txt"),robots);
 fs.writeFileSync(path.join(dist,".nojekyll"),"");
-console.log(`Prepared ${pages.length} crawlable V92 SEO/AEO/GEO routes for ${origin}`);
+console.log(`Prepared ${pages.length} crawlable V111 SEO/AEO/GEO routes for ${origin}`);

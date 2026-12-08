@@ -1,0 +1,7 @@
+* text=auto
+*.glb -text
+*.wav -text
+*.mp3 -text
+*.webp -text
+*.png -text
+cinematic/vendor/** -text -whitespace

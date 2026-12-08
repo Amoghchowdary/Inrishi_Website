@@ -1,0 +1,51 @@
+[
+  {
+    "id": "kathanika",
+    "name": "Kathanika Media",
+    "sector": "Media",
+    "url": "https://www.kathanika.in/",
+    "status": "confirmed"
+  },
+  {
+    "id": "sarksh",
+    "name": "SARKSH GROW",
+    "sector": "FinTech",
+    "url": "https://www.sarksh.in/",
+    "status": "confirmed"
+  },
+  {
+    "id": "incentify",
+    "name": "Incentify",
+    "sector": "Business software",
+    "url": "https://www.incentify.in/",
+    "status": "confirmed"
+  },
+  {
+    "id": "surya",
+    "name": "Surya Survey Solutions",
+    "sector": "Engineering",
+    "url": "https://suryasurveysolutions.in/",
+    "status": "confirmed"
+  },
+  {
+    "id": "sarkshfoods",
+    "name": "SARKSH FOODS",
+    "sector": "Food & commerce",
+    "url": "https://sarkshfoods.in/",
+    "status": "confirmed"
+  },
+  {
+    "id": "school",
+    "name": "Sri Vasishta Vidyalaya",
+    "sector": "Education",
+    "url": "https://srivasistavidyalaya.in/",
+    "status": "confirmed"
+  },
+  {
+    "id": "harihara",
+    "name": "Harihara Constructions & Fabrication",
+    "sector": "Construction",
+    "url": "https://hariharafrabrictionsandconstructions.in/",
+    "status": "previous work; live status unverified"
+  }
+]

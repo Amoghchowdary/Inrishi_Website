@@ -1,0 +1,12 @@
+{
+  "original_sha256": "5e738fbadadc35a9a77b93b1976d429f02e8b863484cba6245841a99372ced56",
+  "modified_sha256": "04d29fc1b80662f0091581e8edd59bc231171f00e2d5b81c8bbf1ceb4e6d340b",
+  "plate_text": "91",
+  "plate_image_index": 42,
+  "plate_material_index": 66,
+  "mesh_count": 171,
+  "node_count": 370,
+  "material_count": 75,
+  "image_count": 47,
+  "original_geometry_unchanged": true
+}

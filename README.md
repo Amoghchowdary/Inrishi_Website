@@ -1,17 +1,5 @@
-# INRISHI Main V92
+# INRISHI V111 Main
 
-Production Main-site release focused on Hyderabad website-development search acquisition, indexing readiness, AI-search discoverability, realistic no-human system imagery, and V90 visual continuity.
+Production GitHub Pages release. Run the supplied PowerShell deployment script from an extracted release folder. GitHub Actions performs the existing dependency, backend, portal and build gates, then prepares and validates the new cinematic homepage. The public website is single-page; legal files and protected application routes remain separate. Old Main public paths lead to sections of the new homepage.
 
-## V92 search direction
-- Primary buyer page: `/website-development-company-hyderabad`
-- Buyer intent: website development company in Hyderabad; website design company in Hyderabad; “I need to make a website”
-- Technical SEO: canonical metadata, structured data, sitemap/image sitemap, robots controls, internal linking, prerendered public route shells
-- AI discovery: public crawlability for OAI-SearchBot, concise `llms.txt`, clear service/entity facts
-- Private routes remain excluded from public indexing.
-- No ranking, indexing, or AI citation is guaranteed; V92 improves technical eligibility and answer quality.
-
-## Visual continuity
-V92 retains V90's INRISHI brand mark, realistic no-human 1920×1080 service-system imagery, neon accents, hover interactions, and desktop/tablet/mobile hardening.
-
-Frontend: 92.0.0
-Backend contract: 65.0.0
+Media: model attribution preserved. Uploaded audio rights have not been independently established; confirm rights before publishing. No generated portfolio screenshots. CI attempts genuine capture; missing captures use live links.

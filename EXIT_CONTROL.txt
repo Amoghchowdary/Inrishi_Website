@@ -1,0 +1,11 @@
+INRISHI V111 MAIN
+
+V110 approved model and lighting source used. No vehicle geometry, texture, colour or lighting changes beyond approved V110.
+Standalone terms.html, privacy.html, partner-terms.html retained; root page is cinematic. Main legacy public URLs forward to current journey anchors. Existing private portal entry routes and V65 backend contract retained.
+Static regression suite: 38 inherited gates passed; new V111 source, model and vendor integrity checks passed.
+Prepared Pages topology tested using a synthetic compiled-entry fixture: passed. Not a real Vite build.
+Git whitespace check passed for all authored files; vendor bundle bytes preserved via .gitattributes and SHA-256 manifest.
+Registry DNS failed (EAI_AGAIN); dependency installation, real typecheck/build, dependency audits, live backend health, full WebGL visual acceptance and Windows PowerShell execution are not verified here. CI retains mandatory backend/build checks.
+Screenshot capture in CI is best effort; no fabricated screenshots.
+Audio rights unverified. Use -ConfirmMediaRights only if rights for public publication are secured. Creator credits preserved.
+No Git push performed by assistant.
