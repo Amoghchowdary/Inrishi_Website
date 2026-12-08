@@ -1,10 +1,6 @@
-INRISHI MAIN V91 DEPLOYMENT
-
-Source folder: C:\Users\MYPC\Desktop\InRishi\INRISHI_WEBSITE_V91_MAIN
-Permanent clone: C:\Users\MYPC\Desktop\InRishi\Deployment\Inrishi_Website
-Repository: https://github.com/Amoghchowdary/Inrishi_Website.git
-Version: 91.0.0
-Backend contract: 65.0.0
-Main GTM: GTM-WSCMN3T2
-Clarity: znosxuzf2f
-Commit: Deploy INRISHI Main V91 Hyderabad website search acquisition and AI discovery
+INRISHI MAIN V92 DEPLOYMENT
+Frontend: 92.0.0
+Backend: 65.0.0
+Extract to C:\Users\MYPC\Desktop\InRishi\INRISHI_WEBSITE_V92_MAIN
+Run V92_MAIN_DEPLOY.ps1 in Windows PowerShell 5.1 with Node and Git available.
+See V92_EXIT_CONTROL_REPORT.txt. Git push is not proof of live deployment; verify Actions.

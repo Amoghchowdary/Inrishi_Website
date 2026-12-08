@@ -3,7 +3,7 @@ const errors=[]; const need=(ok,msg)=>{if(!ok)errors.push(msg)}; const read=p=>f
 const pkg=JSON.parse(read("package.json")), contract=JSON.parse(read("backend-contract.json"));
 const html=read("index.html"), robots=read("public/robots.txt"), sitemap=read("public/sitemap.xml"), llms=read("public/llms.txt");
 const home=read("src/routes/index.tsx"), local=read("src/routes/website-development-company-hyderabad.tsx"), service=read("src/routes/service-website-design.tsx"), tree=read("src/routeTree.gen.ts"), css=read("src/styles.css"), prep=read("scripts/prepare-pages.mjs");
-need(pkg.version==="91.0.0","Main package must be V91."); need(contract.version==="65.0.0","Backend contract must remain V65.");
+need(pkg.version==="92.0.0","Main package must be V92."); need(contract.version==="65.0.0","Backend contract must remain V65.");
 need(html.includes("GTM-WSCMN3T2")&&!html.includes("GTM-NH8FPTZF"),"Main GTM isolation failed.");
 need(html.includes("znosxuzf2f")&&html.includes("clarity.ms/tag"),"Microsoft Clarity tag missing from Main.");
 need(html.includes("Website Development Company in Hyderabad | INRISHI"),"Main homepage search title missing.");
@@ -17,8 +17,8 @@ need(service.includes("Website Development Company Hyderabad")&&service.includes
 need(home.includes("Need to make a website?")&&home.includes("/website-development-company-hyderabad"),"Homepage lacks local website-development entry point.");
 need(llms.includes("website development company in Hyderabad")&&llms.includes("OAI")===false,"llms.txt should describe buyer intent without crawler-instruction noise.");
 for(const file of ["public/og-website-development-hyderabad.webp","public/inrishi-website-development-hyderabad.webp","public/inrishi-crm-system.webp","public/inrishi-employee-management-system.webp","public/inrishi-ai-automation-system.webp"]) need(fs.existsSync(file),`Missing stable high-resolution public image: ${file}`);
-need(css.includes(".v91-search-entry")&&css.includes(".v91-local-proof")&&css.includes("@media(min-width:761px) and (max-width:1180px)")&&css.includes("@media(max-width:760px)"),"V91 three-device acquisition UI contract missing.");
-need(prep.includes("website-development-company-hyderabad")&&prep.includes("crawlable V91 SEO/AEO/GEO routes")&&prep.includes("xmlns:image"),"V91 crawlable prerender pipeline missing.");
+need(css.includes(".v91-search-entry")&&css.includes(".v91-local-proof")&&css.includes("@media(min-width:761px) and (max-width:1180px)")&&css.includes("@media(max-width:760px)"),"V92 three-device acquisition UI contract missing.");
+need(prep.includes("website-development-company-hyderabad")&&prep.includes("crawlable V92 SEO/AEO/GEO routes")&&prep.includes("xmlns:image"),"V92 crawlable prerender pipeline missing.");
 const exact=(local.match(/website development company in Hyderabad/gi)||[]).length; need(exact<=8,"Local page repeats the exact website-development phrase excessively.");
 if(errors.length){console.error(errors.map(e=>`ERROR: ${e}`).join("\n"));process.exit(1)}
-console.log("V91 Main search acquisition passed: Hyderabad website intent, structured data, image sitemap, OAI Search crawlability, tags, internal linking and three-device UX are locked.");
+console.log("V92 Main search acquisition passed: Hyderabad website intent, structured data, image sitemap, OAI Search crawlability, tags, internal linking and three-device UX are locked.");
