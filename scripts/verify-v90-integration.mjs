@@ -9,14 +9,14 @@ const cfg=fs.readFileSync("public/inrishi-config.js","utf8");
 const runtime=fs.readFileSync("src/lib/runtime-config.ts","utf8");
 const workflow=fs.readFileSync(".github/workflows/deploy-pages.yml","utf8");
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-need(pkg.version==="112.0.0","Frontend package must be V112.");
+need(pkg.version==="113.0.0","Frontend package must be V113.");
 need(own.version==="65.0.0"&&backend.version==="65.0.0"&&peer.version==="65.0.0","Main, Partner and Apps Script must target backend contract V65.");
 need(own.transport==="apps-script-form-post"&&backend.transport===own.transport&&peer.transport===own.transport,"Transport mismatch across Main/Partner/Apps Script.");
 need(same(own.actions,backend.actions)&&same(peer.actions,backend.actions),"74-action backend contract is not identical across Main/Partner/Apps Script.");
-need(topology.release==="112.0.0"&&topology.backendVersion==="65.0.0","V112 topology manifest is invalid.");
-need(cfg.includes('APP_VERSION: "112.0.0"')&&runtime.includes('APP_VERSION: "112.0.0"'),"V112 runtime identity missing.");
+need(topology.release==="113.0.0"&&topology.backendVersion==="65.0.0","V113 topology manifest is invalid.");
+need(cfg.includes('APP_VERSION: "113.0.0"')&&runtime.includes('APP_VERSION: "113.0.0"'),"V113 runtime identity missing.");
 need(cfg.includes(topology.appsScriptUrl)&&runtime.includes(topology.appsScriptUrl),"Apps Script deployment URL mismatch.");
 need(cfg.includes(topology.mainOrigin)&&cfg.includes(topology.partnerOrigin),"Main/Partner production origins missing from runtime config.");
 need(workflow.includes("Verify deployed Apps Script backend contract")&&workflow.includes("verify-backend-health.mjs"),"GitHub workflow does not gate against deployed Apps Script V65.");
 if(errors.length){console.error(errors.map(e=>`ERROR: ${e}`).join("\n"));process.exit(1)}
-console.log("V112 MAIN integration gate passed: frontend 112.0.0, shared Apps Script V65 contract, 74 actions, production origins and live-health workflow gate are aligned.");
+console.log("V113 MAIN integration gate passed: frontend 113.0.0, shared Apps Script V65 contract, 74 actions, production origins and live-health workflow gate are aligned.");

@@ -1,4 +1,4 @@
-name: Deploy INRISHI Main V112 Production
+name: Deploy INRISHI Main V113 Production
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
         run: npm run preflight
       - name: Prepare GitHub Pages artifact
         run: npm run prepare:pages -- "$SITE_DOMAIN"
-      - name: Verify V112 single-production artifact topology
+      - name: Verify V113 single-production artifact topology
         shell: bash
         run: |
           set -euo pipefail
@@ -53,18 +53,18 @@ jobs:
           ! grep -Eq "location\.replace|/\?/|~and~" dist/404.html
           for p in services about-inrishi sample-work contact admin customer-login customer-portal; do test -f "dist/$p/index.html"; done
           for p in industries services/books-customization services/custom-software services/saas-products r; do test ! -e "dist/$p"; done
-      - name: Verify V112 prepared Pages artifact
+      - name: Verify V113 prepared Pages artifact
         run: npm run verify:v92-pages
-      - name: Verify V112 cinematic source
-        run: npm run verify:v112-source
+      - name: Verify V113 cinematic source
+        run: npm run verify:v113-source
       - name: Capture public portfolio screenshots (best effort)
         timeout-minutes: 4
         continue-on-error: true
         run: npm run capture:portfolio
       - name: Prepare single-page cinematic release
         run: npm run prepare:cinematic
-      - name: Verify final V112 Pages artifact
-        run: npm run verify:v112-pages
+      - name: Verify final V113 Pages artifact
+        run: npm run verify:v113-pages
       - name: Install isolated browser acceptance tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/inrishi-browser" --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
@@ -76,7 +76,7 @@ jobs:
         run: node scripts/verify-animation-browser.mjs
       - name: Retain browser acceptance evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cinematic-browser-evidence
           path: animation-evidence/
@@ -120,7 +120,7 @@ jobs:
           done
           echo "Production smoke test passed with strict 404 topology."
           config=$(curl --fail --silent --show-error --location --max-time 20 "$URL/inrishi-config.js")
-          [[ "$config" == *112.0.0* ]] || { echo "Live V112 runtime missing"; exit 1; }
+          [[ "$config" == *113.0.0* ]] || { echo "Live V113 runtime missing"; exit 1; }
           robots=$(curl --fail --silent --show-error --location --max-time 20 "$URL/robots.txt")
           [[ "$robots" == *OAI-SearchBot* && "$robots" == *sitemap.xml* ]]
           sitemap=$(curl --fail --silent --show-error --location --max-time 20 "$URL/sitemap.xml")

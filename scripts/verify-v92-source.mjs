@@ -3,13 +3,13 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 const read=p=>fs.readFileSync(p,'utf8');
 const pkg=JSON.parse(read('package.json'));
-const main=pkg.name==='inrishi-website-v112-main-production';
+const main=pkg.name==='inrishi-website-v113-main-production';
 const role=main?'main':'partner';
 const origin=main?'https://www.inrishi.in':'https://partner.inrishi.in';
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
-need(pkg.version==='112.0.0'&&(main||pkg.name==='inrishi-partner-v112-production'),'Invalid package identity');
+need(pkg.version==='113.0.0'&&(main||pkg.name==='inrishi-partner-v113-production'),'Invalid package identity');
 need(JSON.parse(read('backend-contract.json')).version==='65.0.0','Backend contract changed');
-for(const f of ['public/inrishi-config.js','src/lib/runtime-config.ts']){const s=read(f);need(/APP_VERSION\s*:\s*"112\.0\.0"/.test(s)&&new RegExp(`SITE_ID\\s*:\\s*"${role}"`).test(s),`Runtime mismatch: ${f}`)}
+for(const f of ['public/inrishi-config.js','src/lib/runtime-config.ts']){const s=read(f);need(/APP_VERSION\s*:\s*"113\.0\.0"/.test(s)&&new RegExp(`SITE_ID\\s*:\\s*"${role}"`).test(s),`Runtime mismatch: ${f}`)}
 const robots=read('public/robots.txt'), sitemap=read('public/sitemap.xml');
 const priv=main?['/admin','/customer-login','/customer-portal','/r/']:['/login','/register','/portal'];
 for(const agent of ['*','OAI-SearchBot']){const group=robots.split(/\r?\n\s*\r?\n/).find(s=>s.split(/\r?\n/).includes('User-agent: '+agent));need(group&&/^Allow: \/\s*$/m.test(group)&&!/^Disallow: \/\s*$/m.test(group),`Public crawling blocked: ${agent}`);for(const r of priv)need(group.includes('Disallow: '+r),`Private robots boundary missing: ${agent} ${r}`)}
@@ -27,4 +27,4 @@ const wrong=main?'GTM-NH8FPTZF':'GTM-WSCMN3T2';
 function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())walk(f);else if(/\.(?:tsx?|jsx?|html|css|json)$/.test(f))need(!read(f).includes(wrong),`Wrong container in ${f}`)}}
 walk('src');walk('public');
 need(read('.github/workflows/deploy-pages.yml').includes('npm run verify:v92-pages'),'Prepared Pages gate not wired into CI');
-console.log(`V112 ${role}: source identity, crawl boundaries, sitemap route/image set, JSON-LD, GTM isolation, terminal 404 and visual signatures passed.`);
+console.log(`V113 ${role}: source identity, crawl boundaries, sitemap route/image set, JSON-LD, GTM isolation, terminal 404 and visual signatures passed.`);

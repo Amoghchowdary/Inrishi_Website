@@ -16,4 +16,4 @@ for(const [route,anchor] of Object.entries(aliases)){const dir=path.join(dist,ro
 const routes=['/','/terms.html','/privacy.html',...(role==='partner'?['/partner-terms.html']:[])];
 fs.writeFileSync(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+routes.map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n');
 fs.writeFileSync(path.join(dist,'llms.txt'),`# INRISHI${role==='partner'?' Partner Network':''}\n\n${origin}/ — public overview, ${role==='main'?'website development in Hyderabad, CRM, employee management, AI automation, previous work and enquiries':'partner opportunities, services and registration access'}.\n${origin}/terms.html — Terms of Use.\n${origin}/privacy.html — Privacy Policy.\n`);
-console.log('V112 cinematic public root installed; protected app routes retained.');
+console.log('V113 cinematic public root installed; protected app routes retained.');

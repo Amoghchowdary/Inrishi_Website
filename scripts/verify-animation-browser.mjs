@@ -10,33 +10,33 @@ let browser;const results=[];
 try{
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader-webgl','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required','--disable-dev-shm-usage']});
  for(const [width,height] of [[1440,900],[820,1180],[390,844]]){
-  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'no-preference'});const page=await context.newPage();const failures=[],states={};
+  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'no-preference'});const page=await context.newPage();const failures=[],states={};let stage='startup';
   page.on('pageerror',e=>failures.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/shader|GL_INVALID|Vehicle initialization|WebGL|compil(?:e|ation)|link program/i.test(m.text()))failures.push(m.text());});
   // Do not transmit real analytics or enquiry data during automated checks.
   await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
-  const state=()=>page.evaluate(()=>window.__v112);const wait=async expression=>{await page.waitForFunction(`(${expression}) || !!window.__v112?.error`,null,{timeout:90000});const s=await state();assert(!s?.error,s?.error);return s;};
+  const state=()=>page.evaluate(()=>window.__v113);const wait=async expression=>{stage=expression;console.log(`[${width}x${height}] WAIT ${stage}`);try{await page.waitForFunction(`(${expression}) || !!window.__v113?.error`,null,{timeout:90000,polling:100});}catch(e){const last=await state().catch(()=>null);throw Error(`${stage}: ${e.message}; state=${JSON.stringify(last)}`);}const s=await state();assert(!s?.error,s?.error);return s;};
   const snap=async name=>{states[name]=await state();await page.screenshot({path:path.join(out,`${width}x${height}-${name}.png`),timeout:90000});};
   const go=async id=>{await page.evaluate(id=>{const el=document.querySelector(id);if(!el)throw Error('Missing '+id);const target=scrollY+el.getBoundingClientRect().top+el.getBoundingClientRect().height/2-innerHeight*.5;window.scrollTo({top:target,behavior:'instant'});},id);};
   try{
-   await page.goto(origin+'/',{waitUntil:'domcontentloaded',timeout:90000});await wait('window.__v112?.ready && window.__v112.frameCount >= 3 && window.__v112.activeMeshes > 0');await page.waitForFunction(()=>document.querySelector('#vehicle-loader').hidden,{timeout:90000});assert.equal(await page.locator('#load-percent').textContent(),'100%');
-   await wait('window.__v112?.effects?.smokeParticles > 0 && window.__v112.rearRpm > 650');await snap('hero');
-   await wait('window.__v112?.effects?.flames > 0');await snap('exhaust');
-   await page.locator('body').click({position:{x:5,y:5}});await wait('window.__v112?.audio?.started && window.__v112.audio.openingConsumed');
-   await page.evaluate(()=>window.scrollTo({top:document.querySelector('.hero').offsetHeight*.5,behavior:'instant'}));await wait('window.__v112?.progress > .1 && window.__v112.progress < .9 && window.__v112.steering?.cabin > .05');await snap('steering');
-   await go('#chapter-about');await wait('window.__v112?.progress > .95 && window.__v112.lightIntensity > .05');await snap('night');
-   await go('.daylight-zone');await wait('window.__v112?.daylight > .99 && window.__v112.paintMaterials > 0');await snap('ivory');
+   await page.goto(origin+'/?cinematic-qa=1',{waitUntil:'domcontentloaded',timeout:90000});await wait('window.__v113?.ready && window.__v113.frameCount >= 3 && window.__v113.activeMeshes > 0');await page.waitForFunction(()=>document.querySelector('#vehicle-loader').hidden,{timeout:90000});assert.equal(await page.locator('#load-percent').textContent(),'100%');
+   await wait('window.__v113?.effects?.smokeParticles > 0 && window.__v113.rearRpm > 650');await snap('hero');
+   await wait('window.__v113?.effectHistory?.flameFrames > 0 && window.__cinematicEvidence?.flame?.litPixels > 0');const flame=await page.evaluate(()=>window.__cinematicEvidence.flame);fs.writeFileSync(path.join(out,`${width}x${height}-exhaust-layer.png`),Buffer.from(flame.png.split(',')[1],'base64'));states.exhaustEvidence={litPixels:flame.litPixels,frame:flame.frame,heat:flame.heat,flames:flame.flames};await snap('exhaust-scene');
+   await page.mouse.click(5,5);await wait('window.__v113?.audio?.started && window.__v113.audio.openingConsumed');
+   await page.evaluate(()=>window.scrollTo({top:document.querySelector('.hero').offsetHeight*.5,behavior:'instant'}));await wait('window.__v113?.renderProgress > .1 && window.__v113.renderProgress < .9 && window.__v113.steering?.cabin > .05');await snap('steering');
+   await go('#chapter-about');await wait('window.__v113?.renderProgress > .95 && window.__v113.lightIntensity > .05');await snap('night');
+   await go('.daylight-zone');await wait('window.__v113?.renderDaylight > .99 && window.__v113.paintMaterials > 0');await snap('ivory');
    const tile=page.locator('.project-tile').first();if(await tile.count()){await tile.hover();await page.waitForFunction(()=>{const t=document.querySelector('.project-tile:hover');return t&&getComputedStyle(t).transform!=='none';},{},{timeout:15000});await snap('portfolio-hover');}
-   await page.evaluate(()=>{const d=document.querySelector('.daylight-zone').getBoundingClientRect();scrollTo({top:scrollY+d.bottom-window.__v112.carY+Math.min(280,innerHeight*.36)/2,behavior:'instant'});});await wait('window.__v112?.daylight > .05 && window.__v112.daylight < .95');await snap('paint-boundary');
-   await go('#chapter-crm');await wait('window.__v112?.daylight < .01 && window.__v112.lightIntensity > .05');await snap('return-night');
+   await page.evaluate(()=>{const d=document.querySelector('.daylight-zone').getBoundingClientRect();scrollTo({top:scrollY+d.bottom-window.__v113.carY+Math.min(280,innerHeight*.36)/2,behavior:'instant'});});await wait('window.__v113?.renderDaylight > .05 && window.__v113.renderDaylight < .95');await snap('paint-boundary');
+   await go('#chapter-crm');await wait('window.__v113?.renderDaylight < .01 && window.__v113.lightIntensity > .05');await snap('return-night');
    const card=page.locator('#chapter-crm .road-card');if(await card.count()){await card.hover();await page.waitForFunction(()=>{const t=document.querySelector('#chapter-crm .road-card:hover');return t&&getComputedStyle(t).transform!=='none';},{},{timeout:15000});await snap('product-hover');}
    // Continuous scroll input while actual playback advances. Then verify full stop and no ignition replay.
-   await page.evaluate(()=>{let i=0;window.__qaScroll=setInterval(()=>{scrollBy({top:12,behavior:'instant'});if(++i>=160)clearInterval(window.__qaScroll);},40);});
-   await wait('window.__v112?.audio?.tracks?.driving?.volume > .05 && window.__v112.audio.tracks.driving.time > 0 && Math.abs(window.__v112.steering.frontSpin) > .001');await snap('driving');
-   await page.evaluate(()=>clearInterval(window.__qaScroll));await wait('window.__v112?.rearRpm === 0 && window.__v112.audio?.tracks?.driving?.volume === 0');assert((await state()).audio.openingConsumed);assert(!(await state()).audio.openingPlaying);await snap('stopped');
-   await go('.daylight-zone');await wait('window.__v112?.daylight > .99');await go('#chapter-about');await wait('window.__v112?.daylight < .01');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await wait('window.__v112?.progress === 0 && window.__v112.ready');await snap('reverse');
+   await go('#chapter-crm');await page.evaluate(()=>{let dir=1,base=scrollY;window.__qaScroll=setInterval(()=>{if(scrollY>=base+140)dir=-1;if(scrollY<=base-140)dir=1;scrollBy({top:dir*12,behavior:'instant'});},40);});
+   await wait('window.__v113?.audio?.tracks?.driving?.volume > .05 && window.__v113.audio.tracks.driving.time > 0 && Math.abs(window.__v113.steering.frontSpin) > .001');await snap('driving');
+   await page.evaluate(()=>clearInterval(window.__qaScroll));await wait('window.__v113?.rearRpm === 0 && window.__v113.audio?.tracks?.driving?.volume === 0');assert((await state()).audio.openingConsumed);assert(!(await state()).audio.openingPlaying);await snap('stopped');
+   await go('.daylight-zone');await wait('window.__v113?.daylight > .99');await go('#chapter-about');await wait('window.__v113?.daylight < .01');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await wait('window.__v113?.progress === 0 && window.__v113.ready');await snap('reverse');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);for(const legal of ['terms.html','privacy.html']){const r=await context.request.get(origin+'/'+legal);assert(r.ok());}
    assert.deepEqual(failures,[]);results.push({width,height,status:'PASS',states});
-  }catch(e){await page.screenshot({path:path.join(out,`${width}x${height}-failure.png`),timeout:15000}).catch(()=>{});results.push({width,height,status:'FAIL',error:String(e),failures,states,lastState:await state().catch(()=>null)});throw e;}finally{await context.close();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));}
+  }catch(e){await page.screenshot({path:path.join(out,`${width}x${height}-failure.png`),timeout:15000}).catch(()=>{});results.push({width,height,status:'FAIL',stage,error:String(e),failures,states,lastState:await state().catch(()=>null)});throw e;}finally{await context.close();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));}
  }
  console.log('PASS: final production artifact live WebGL, smoke, flame, steering, night/day paint, audio, reverse scroll and responsive layout at all three viewports. Screenshots retained.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

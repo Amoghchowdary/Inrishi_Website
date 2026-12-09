@@ -23,3 +23,9 @@ assert.equal(lightState({carY:0,centers:[0,500],progress:0}).level,0);assert.equ
 assert(lightingProfile({roadBlend:1,daylight:0}).environment<lightingProfile({roadBlend:1,daylight:1}).environment);
 assert(audioMix({openingPlaying:true}).opening>0);assert.equal(audioMix({progress:1,velocity:0}).driving,0);assert(audioMix({progress:1,velocity:500}).driving>0);assert.equal(audioMix({progress:1,velocity:500}).opening,0);assert(Object.values(audioMix({muted:true})).every(x=>x===0));
 console.log('PASS: strict TypeScript access marker; three viewport motion cases; forward/reverse rolling; steering; smoke/slip; proximity lighting; day/night and ivory boundary; audio phase and silence logic.');
+
+// Simulate slow and fast renderer cadence; the first pulse must be reached without relying on polling.
+const {exhaustHeat}=await import('../cinematic/exhaust-state.js');
+for(const dt of [.016,.033,.05]){let t=0,peaks=0;for(let i=0;i<Math.ceil(9.2/dt);i++){t+=dt;if(exhaustHeat(t,0,0)>.5)peaks++;}assert(peaks>0);}
+assert(exhaustHeat(.75,0,0)>.9);assert.equal(exhaustHeat(.75,1,0),0);assert.equal(exhaustHeat(.75,0,0,true),0);assert.equal(exhaustHeat(.75,.5,0),0);
+console.log('PASS: render-clock exhaust cycles, stopped and reduced-motion suppression.');
