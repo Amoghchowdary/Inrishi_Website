@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {motionFrame} from '../cinematic/motion.js';
+import {driveState} from '../cinematic/driving.js';
+import {steeringState} from '../cinematic/steering.js';
+import {daylightAt} from '../cinematic/day-state.js';
+import {lightState,lampPhotometry} from '../cinematic/night-state.js';
+import {paintMask,IVORY_SRGB} from '../cinematic/paint-wipe.js';
+import {audioMix} from '../cinematic/audio-state.js';
+import {lightingProfile} from '../cinematic/lighting.js';
+assert.match(fs.readFileSync('src/main.tsx','utf8'),/dataset\["cinematicSite"\]/);
+assert.equal(JSON.parse(fs.readFileSync('tsconfig.json')).compilerOptions.noPropertyAccessFromIndexSignature,true);
+for(const [width,vh] of [[1440,900],[820,1180],[390,844]]){
+ const at=y=>motionFrame({y,heroTop:0,heroHeight:vh,stage:{left:width*.45,top:-y,width:width*.55,height:vh},road:{left:width*.4,width:width*.25},journey:{top:vh-y,bottom:vh+6000-y,height:6000},vh});
+ assert.equal(at(0).p,0);assert.equal(at(vh).p,1);assert(at(vh*.5).p>0&&at(vh*.5).p<1);assert.deepEqual(at(vh*.5),at(vh*.5));assert(at(vh).w<=width*.25);assert.equal(at(vh+7000).fade,0);
+}
+const burn=driveState({progress:0,velocity:0,clock:1});assert(burn.rpm>650&&burn.frontOmega===0&&burn.smoke>0);
+const moving=driveState({progress:1,velocity:400});assert(moving.frontOmega===moving.rearOmega&&moving.smoke===0);assert(driveState({progress:1,velocity:-400}).rearOmega<0);assert.equal(driveState({progress:1,velocity:0}).rearOmega,0);
+const steer=steeringState(.5);assert(steer.left>steer.right&&steer.right>0&&steer.cabin>0);assert.equal(steeringState(0).cabin,0);assert.equal(steeringState(1).cabin,0);
+assert.equal(daylightAt({carY:0,dayTop:300,dayBottom:900}),0);assert.equal(daylightAt({carY:500,dayTop:300,dayBottom:900}),1);assert.equal(daylightAt({carY:1180,dayTop:300,dayBottom:900}),0);
+assert.equal(IVORY_SRGB,'#F5F1E4');assert.equal(paintMask(0,0),0);assert.equal(paintMask(0,1),1);assert.equal(paintMask(-1,.5),0);assert.equal(paintMask(1,.5),1);
+assert.equal(lightState({carY:0,centers:[0,500],progress:0}).level,0);assert.equal(lightState({carY:500,centers:[0,500],progress:1}).index,1);assert(lampPhotometry({level:1,offsetPx:0}).intensity>lampPhotometry({level:1,offsetPx:500}).intensity);
+assert(lightingProfile({roadBlend:1,daylight:0}).environment<lightingProfile({roadBlend:1,daylight:1}).environment);
+assert(audioMix({openingPlaying:true}).opening>0);assert.equal(audioMix({progress:1,velocity:0}).driving,0);assert(audioMix({progress:1,velocity:500}).driving>0);assert.equal(audioMix({progress:1,velocity:500}).opening,0);assert(Object.values(audioMix({muted:true})).every(x=>x===0));
+console.log('PASS: strict TypeScript access marker; three viewport motion cases; forward/reverse rolling; steering; smoke/slip; proximity lighting; day/night and ivory boundary; audio phase and silence logic.');

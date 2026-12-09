@@ -24,10 +24,10 @@ function experience(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last
  chapters.forEach((c,i)=>c.style.setProperty('--lit',night.values[i].toFixed(4)));
  const c=clock%4.6;heat=reduced.matches||(current.p>=.04&&Math.abs(velocity)<8)?0:clamp((Math.exp(-Math.pow((c-.75)/.12,2))+.75*Math.exp(-Math.pow((c-1.03)/.09,2)))*(1-current.p));
  audio.update({progress:current.p,velocity,heat,visible:current.fade>.12});$('#progress').textContent=String(Math.round(current.chapter*100)).padStart(2,'0')+'%';
- window.__v111={...(window.__v111||{}),progress:current.p,lightIndex:night.index,lightLevel:night.level,levels:night.values,daylight,audio:audio.state,carY,plate:'91'};requestAnimationFrame(experience);
+ window.__v112={...(window.__v112||{}),progress:current.p,lightIndex:night.index,lightLevel:night.level,levels:night.values,daylight,audio:audio.state,carY,plate:'91'};requestAnimationFrame(experience);
 }requestAnimationFrame(experience);
 init().catch(showFailure);
-function showFailure(e){loader.fail();console.error('Vehicle initialization:',e);const status=$('#render-status');status.hidden=false;status.textContent='Vehicle renderer error: '+String(e?.message||e).slice(0,180)+'. If WebGL is unavailable, check browser graphics acceleration; otherwise see the developer console.';$('#vehicle-layer').style.visibility='hidden';window.__v111={...window.__v111,ready:false,error:String(e?.message||e)};}
+function showFailure(e){loader.fail();console.error('Vehicle initialization:',e);const status=$('#render-status');status.hidden=false;status.textContent='Vehicle renderer error: '+String(e?.message||e).slice(0,180)+'. If WebGL is unavailable, check browser graphics acceleration; otherwise see the developer console.';$('#vehicle-layer').style.visibility='hidden';window.__v112={...window.__v112,ready:false,error:String(e?.message||e)};}
 async function init(){
  const canvas=$('#vehicle'),layer=$('#vehicle-layer'),status=$('#render-status');
  const place=m=>{layer.style.width=`${Math.round(m.w)}px`;layer.style.height=`${Math.round(m.h)}px`;layer.style.transform=`translate3d(${m.x}px,${m.y}px,0)`;layer.style.opacity=m.fade;layer.style.visibility=m.fade>.005?'visible':'hidden';};
@@ -53,7 +53,7 @@ async function init(){
  let lastDay=-1;
  const center=new Vector3(0,.635,0);const corners=[];for(const x of [-1.02,1.02])for(const y of [-.015,1.30])for(const z of [-2.32,2.32])corners.push([x,y-.635,z]);
  const fitRadius=(m)=>{const a=m.alpha,b=m.beta,eye=[Math.cos(a)*Math.sin(b),Math.cos(b),Math.sin(a)*Math.sin(b)],right=[Math.sin(a),0,-Math.cos(a)],up=[-Math.cos(a)*Math.cos(b),Math.sin(b),-Math.sin(a)*Math.cos(b)];const dot=(x,y)=>x.reduce((t,v,i)=>t+v*y[i],0),tan=Math.tan(camera.fov/2),aspect=m.w/m.h;let r=0;for(const q of corners){const d=dot(q,eye);r=Math.max(r,d+Math.abs(dot(q,right))/(tan*aspect*.88),d+Math.abs(dot(q,up))/(tan*.88));}return Math.max(3,r);};
- const fx=createVFX($('#smoke'),$('#vfx'));let W=0,H=0,renderLast=performance.now(),frame,dt=0,smokeStrength=0,firstRendered=false;
+ const fx=createVFX($('#smoke'),$('#vfx'));let W=0,H=0,renderLast=performance.now(),frame,dt=0,smokeStrength=0,firstRendered=false,frameCount=0;
  // Real-time wheel/disc rig and scroll camera. One loaded model, no swapping scenes.
  function update(){const now=performance.now();dt=Math.min(.05,Math.max(0,(now-renderLast)/1000));renderLast=now;frame=current;place(frame);const w=Math.round(frame.w),h=Math.round(frame.h);if(w!==W||h!==H){W=w;H=h;engine.resize();fx.resize(w,h);}
   camera.setTarget(center);camera.alpha=frame.alpha;camera.beta=frame.beta;camera.radius=fitRadius(frame);camera.getViewMatrix(true);
@@ -67,11 +67,11 @@ async function init(){
   const lampOnRight=innerWidth>760&&(night.index<0||chapters[night.index].classList.contains('left'));
   const lampRect=chapters[night.index]?.getBoundingClientRect();const offset=lampRect?lampRect.top+lampRect.height*.5-(frame.y+frame.h*.5):0;const lighting=lampPhotometry({level:illum*roadBlend*(1-daylight),offsetPx:offset,roadWidthPx:road.getBoundingClientRect().width,lampRight:lampOnRight});
   streetKey.direction.set(...lighting.direction);streetKey.intensity=lighting.intensity;
-  details.markSceneMutated();window.__v111={...window.__v111,ready:firstRendered,error:null,meshes:drawable.length,riggedNodes:rig.nodeCount,steering:pose,lampDistance:lighting.distance,rearRpm:drive.rpm,slipMps:drive.slipMps,smokeStrength,lightIntensity:streetKey.intensity,environmentIntensity:scene.environmentIntensity,paintMaterials:paints.length,originalMaterialProperties:true,daylight};
+  details.markSceneMutated();window.__v112={...window.__v112,ready:firstRendered,error:null,meshes:drawable.length,riggedNodes:rig.nodeCount,steering:pose,lampDistance:lighting.distance,rearRpm:drive.rpm,slipMps:drive.slipMps,smokeStrength,lightIntensity:streetKey.intensity,environmentIntensity:scene.environmentIntensity,paintMaterials:paints.length,originalMaterialProperties:true,daylight};
  }
  let frameFailed=false;
  scene.onBeforeRenderObservable.add(()=>{if(frameFailed)return;try{update();}catch(e){frameFailed=true;showFailure(e);}});
- scene.onAfterRenderObservable.add(()=>{if(frameFailed||!frame)return;if(!firstRendered&&scene.isReady()){firstRendered=true;loader.ready();}window.__v111.ready=firstRendered;if(reduced.matches)return;const viewport=camera.viewport.toGlobal(W,H),matrix=scene.getTransformMatrix();const project=(x,y,z)=>{const q=Vector3.Project(new Vector3(x,y,z),Matrix.Identity(),matrix,viewport);return Number.isFinite(q.x)&&Number.isFinite(q.y)&&q.z>=0&&q.z<=1?q:null;};fx.frame({dt,progress:frame.p,heat,smokeStrength,project,visible:frame.fade>.01});});
+ scene.onAfterRenderObservable.add(()=>{if(frameFailed||!frame)return;frameCount++;window.__v112.frameCount=frameCount;window.__v112.activeMeshes=scene.getActiveMeshes().length;window.__v112.heat=heat;if(!firstRendered&&scene.isReady()){firstRendered=true;loader.ready();}window.__v112.ready=firstRendered;if(reduced.matches)return;const viewport=camera.viewport.toGlobal(W,H),matrix=scene.getTransformMatrix();const project=(x,y,z)=>{const q=Vector3.Project(new Vector3(x,y,z),Matrix.Identity(),matrix,viewport);return Number.isFinite(q.x)&&Number.isFinite(q.y)&&q.z>=0&&q.z<=1?q:null;};window.__v112.effects=fx.frame({dt,progress:frame.p,heat,smokeStrength,project,visible:frame.fade>.01});});
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();showFailure(Error('Graphics context lost'));});
  loader.set(98,'Rendering vehicle');update();status.hidden=true;
 }

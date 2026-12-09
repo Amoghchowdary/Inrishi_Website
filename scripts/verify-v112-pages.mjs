@@ -5,5 +5,5 @@ execFileSync(process.execPath,['scripts/verify-gtm.mjs','dist/index.html'],{stdi
 for(const m of h.matchAll(/(?:src|href)="(\.\/[^"#?]+)"/g))assert(fs.existsSync(path.join('dist',m[1])),m[1]);
 for(const p of (role==='main'?['admin','customer-login','customer-portal']:['login','register','portal'])){const s=read('dist/'+p+'/index.html');assert(s.includes('id="root"')&&s.includes('noindex,nofollow'));}
 for(const p of ['terms.html','privacy.html','partner-terms.html'])assert(read('dist/'+p).includes('href="./"'));
-assert(fs.statSync('dist/cinematic/models/vehicle-91.glb').size>40e6);assert(read('dist/inrishi-config.js').includes('111.0.0'));assert(!read('dist/sitemap.xml').includes('/portal'));assert(fs.existsSync('dist/.nojekyll'));assert(fs.existsSync('dist/404.html'));
-console.log('V111 final Pages artifact passed: cinematic root, tracking, legal files, private route shells and relative assets.');
+assert(fs.statSync('dist/cinematic/models/vehicle-91.glb').size>40e6);assert(read('dist/inrishi-config.js').includes('112.0.0'));assert(!read('dist/sitemap.xml').includes('/portal'));assert(fs.existsSync('dist/.nojekyll'));assert(fs.existsSync('dist/404.html'));
+console.log('V112 final Pages artifact passed: cinematic root, tracking, legal files, private route shells and relative assets.');

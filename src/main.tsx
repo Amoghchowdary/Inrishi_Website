@@ -20,4 +20,4 @@ if (mount) ReactDOM.createRoot(mount).render(
   </React.StrictMode>,
 );
 
-else if (document.body.dataset.cinematicSite) initCinematic();
+else if (document.body.dataset["cinematicSite"]) initCinematic();

@@ -1,11 +1,22 @@
-INRISHI V111 MAIN
+INRISHI V112 PRODUCTION ACCEPTANCE REPAIR
 
-V110 approved model and lighting source used. No vehicle geometry, texture, colour or lighting changes beyond approved V110.
-Standalone terms.html, privacy.html, partner-terms.html retained; root page is cinematic. Main legacy public URLs forward to current journey anchors. Existing private portal entry routes and V65 backend contract retained.
-Static regression suite: 38 inherited gates passed; new V111 source, model and vendor integrity checks passed.
-Prepared Pages topology tested using a synthetic compiled-entry fixture: passed. Not a real Vite build.
-Git whitespace check passed for all authored files; vendor bundle bytes preserved via .gitattributes and SHA-256 manifest.
-Registry DNS failed (EAI_AGAIN); dependency installation, real typecheck/build, dependency audits, live backend health, full WebGL visual acceptance and Windows PowerShell execution are not verified here. CI retains mandatory backend/build checks.
-Screenshot capture in CI is best effort; no fabricated screenshots.
-Audio rights unverified. Use -ConfirmMediaRights only if rights for public publication are secured. Creator credits preserved.
-No Git push performed by assistant.
+Verified in this environment:
+- Original TS4111 reproduced with TypeScript 5.8.3 under strict noPropertyAccessFromIndexSignature.
+- Corrected dataset bracket access compiled in isolation, same compiler configuration.
+- Main 39/39 and Partner 7/7 static preflight checks passed (includes new animation logic gate).
+- Both V112 source checks passed: GLB SHA-256, vendor SHA-256, JS syntax, legal navigation, role and backend V65.
+- Motion logic verified at three viewports; steering, wheel spin, slip/smoke, lamp attenuation, daylight, ivory paint mask, one-shot audio and stop silence calculations passed.
+- Prepared Pages route and final cinematic artifact checks passed on a synthetic compiled-entry fixture, NOT actual Vite output.
+
+New production gate:
+- Final Pages output served over local HTTP inside GitHub Actions.
+- Playwright Chromium with software WebGL; 1440x900, 820x1180, 390x844.
+- Waits for active meshes and successive rendered frames, 100% loader, smoke and exhaust effects, steering, streetlight, ivory/day and return-night boundary, audio playback and road stop, reverse journey, hover and standalone legal HTTP checks.
+- Screenshots and state report retained as cinematic-browser-evidence. Browser gate failure blocks Pages upload/deployment. External analytics and enquiry traffic blocked in tests.
+- Model, layout, audio files, material configuration, existing portal routes, backend V65 and tags unchanged. Added telemetry only to rendering/effects.
+
+Not verified here:
+- Full dependency-backed TypeScript/Vite build and npm audits: registry.npmjs.org DNS EAI_AGAIN.
+- Actual browser acceptance: local Chromium WebGL2 probe returned null; attempted fixture navigation blocked by browser administrator policy. Six viewport runs were blocked before page loading, not passes. CI browser gate authored and syntax checked; not yet executed successfully.
+- Real Windows/GPU visual appearance, acoustic quality and live backend submission; no deployment performed.
+- Media publication rights remain subject to user confirmation; genuine portfolio screenshots remain best effort.
