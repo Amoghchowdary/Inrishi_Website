@@ -1,6 +1,4 @@
-INRISHI MAIN V113 DEPLOYMENT
-Frontend: 113.0.0
-Backend: 65.0.0
-Extract to C:\Users\MYPC\Desktop\InRishi\INRISHI_WEBSITE_V113_MAIN
-Run V113_MAIN_DEPLOY.ps1 in Windows PowerShell 5.1 with Node and Git available.
-See V113_EXIT_CONTROL_REPORT.txt. Git push is not proof of live deployment; verify Actions.
+INRISHI MAIN V114
+Confirm media publication rights and run the included V114_MAIN_DEPLOY.ps1 script.
+Static source checks run before copying or pushing. GitHub Actions must pass strict TypeScript, audits, Pages preparation, required portfolio captures and full browser acceptance before production publishing.
+Check Actions evidence and Search Console after deployment.

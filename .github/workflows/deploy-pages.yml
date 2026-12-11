@@ -1,4 +1,4 @@
-name: Deploy INRISHI Main V113 Production
+name: Deploy INRISHI Main V114 Production
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
         run: npm run preflight
       - name: Prepare GitHub Pages artifact
         run: npm run prepare:pages -- "$SITE_DOMAIN"
-      - name: Verify V113 single-production artifact topology
+      - name: Verify V114 single-production artifact topology
         shell: bash
         run: |
           set -euo pipefail
@@ -53,22 +53,25 @@ jobs:
           ! grep -Eq "location\.replace|/\?/|~and~" dist/404.html
           for p in services about-inrishi sample-work contact admin customer-login customer-portal; do test -f "dist/$p/index.html"; done
           for p in industries services/books-customization services/custom-software services/saas-products r; do test ! -e "dist/$p"; done
-      - name: Verify V113 prepared Pages artifact
+      - name: Verify V114 prepared Pages artifact
         run: npm run verify:v92-pages
-      - name: Verify V113 cinematic source
-        run: npm run verify:v113-source
-      - name: Capture public portfolio screenshots (best effort)
-        timeout-minutes: 4
-        continue-on-error: true
-        run: npm run capture:portfolio
-      - name: Prepare single-page cinematic release
-        run: npm run prepare:cinematic
-      - name: Verify final V113 Pages artifact
-        run: npm run verify:v113-pages
+      - name: Verify V114 cinematic source
+        run: npm run verify:v114-source
       - name: Install isolated browser acceptance tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/inrishi-browser" --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/inrishi-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Capture public portfolio screenshots (report availability)
+        timeout-minutes: 5
+        env:
+          INRISHI_PLAYWRIGHT: ${{ runner.temp }}/inrishi-browser/node_modules/playwright/index.mjs
+        run: npm run capture:portfolio
+      - name: Required portfolio image acceptance
+        run: node scripts/verify-portfolio.mjs
+      - name: Prepare single-page cinematic release
+        run: npm run prepare:cinematic
+      - name: Verify final V114 Pages artifact
+        run: npm run verify:v114-pages
       - name: Required cinematic browser acceptance (WebGL, audio and scroll)
         timeout-minutes: 18
         env:
@@ -79,7 +82,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: cinematic-browser-evidence
-          path: animation-evidence/
+          path: |
+            animation-evidence/
+            cinematic/assets/portfolio/capture-report.json
           if-no-files-found: warn
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
@@ -120,13 +125,14 @@ jobs:
           done
           echo "Production smoke test passed with strict 404 topology."
           config=$(curl --fail --silent --show-error --location --max-time 20 "$URL/inrishi-config.js")
-          [[ "$config" == *113.0.0* ]] || { echo "Live V113 runtime missing"; exit 1; }
+          [[ "$config" == *114.0.0* ]] || { echo "Live V114 runtime missing"; exit 1; }
           robots=$(curl --fail --silent --show-error --location --max-time 20 "$URL/robots.txt")
           [[ "$robots" == *OAI-SearchBot* && "$robots" == *sitemap.xml* ]]
           sitemap=$(curl --fail --silent --show-error --location --max-time 20 "$URL/sitemap.xml")
           [[ "$sitemap" == *terms.html* && "$sitemap" == *privacy.html* ]]
           buyer=$(curl --fail --silent --show-error --location --max-time 20 "$URL/website-development-company-hyderabad/")
-          [[ "$buyer" == *chapter-local* || "$buyer" == *data-cinematic-site* ]]
+          [[ "$buyer" == *"website development"* || "$buyer" == *"Website development"* || "$buyer" == *"Website Development"* ]]
+          [[ "$buyer" != *'content="noindex,follow"'* ]]
           for p in terms.html privacy.html cinematic/models/vehicle-91.glb; do
             test "$(curl -I --silent --location --output /dev/null --write-out '%{http_code}' --max-time 20 "$URL/$p")" = 200
           done

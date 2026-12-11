@@ -1,4 +1,0 @@
-V113: render-synchronized exhaust pulses and persistent browser flame evidence.
-Static preflight and source checks passed; actual Canvas 2D flame draw tested separately.
-Full TypeScript, dependency, WebGL, shader, and production acceptance require CI.
-No model, paint, site layout, audio assets, GTM, or backend contract changes.

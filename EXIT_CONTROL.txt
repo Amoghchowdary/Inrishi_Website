@@ -1,4 +1,11 @@
-V113: render-synchronized exhaust pulses and persistent browser flame evidence.
-Static preflight and source checks passed; actual Canvas 2D flame draw tested separately.
-Full TypeScript, dependency, WebGL, shader, and production acceptance require CI.
-No model, paint, site layout, audio assets, GTM, or backend contract changes.
+INRISHI MAIN V114
+Static preflight: 39/39 passed.
+V114 source and Pages fixture gates passed.
+Original approved GLB hash verified.
+Actual logo artwork extracted, native dimensions 1254 x 1254.
+Live portfolio screenshots: not bundled; required capture in CI for Kathanika, SARKSH GROW and Incentify.
+Full dependency-backed compilation, audit, WebGL, backend and live acceptance pending CI.
+No production push performed.
+Responsive browser layout (inlined actual markup, CSS and image bytes): 3/3 passed; no horizontal overflow.
+Screenshot injection fixture passed; temporary fixture removed. Missing captures correctly block CI.
+Git staged diff against V113: clean.

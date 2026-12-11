@@ -2,7 +2,7 @@
 import {audioMix} from './audio-state.js';
 export function createEngineAudio({status,unlock,preference}={}){
  const names=['opening','burnout','driving','idle'];
- const tracks=Object.fromEntries(names.map(name=>{const t=new Audio(new URL(`./assets/audio/${name}.wav`,import.meta.url).href);t.preload='auto';t.loop=name!=='opening';t.playsInline=true;t.volume=0;return [name,t];}));
+ const tracks=Object.fromEntries(names.map(name=>{const t=new Audio(new URL(`./assets/audio/${name}.wav`,import.meta.url).href);t.preload=name==='burnout'?'none':'metadata';t.loop=name!=='opening';t.playsInline=true;t.volume=0;return [name,t];}));
  let pending=false,started=false,openingConsumed=false,openingPlaying=false,muted=false,failure='',last={progress:0,velocity:0,heat:0,visible:true},mix={opening:0,burnout:0,driving:0,idle:0},lastFrame=performance.now();
  const ui=()=>{if(unlock){unlock.hidden=started&&!failure;unlock.textContent=failure==='media'?'Retry engine sound':'Tap to start engine sound';}if(status)status.textContent=started?(muted?'Engine sound off':'Engine sound playing'):failure==='media'?'Audio could not start. Retry.':'Browser sound permission requires a click or tap.';if(preference){preference.setAttribute('aria-pressed',String(muted));preference.textContent=muted?'Sound off · M':'Sound on · M';}};
  function apply(dt){const target=audioMix({...last,openingPlaying,muted:muted||document.hidden});const k=1-Math.exp(-Math.max(0,dt)*7);for(const name of names){mix[name]+=(target[name]-mix[name])*k;if(target[name]===0&&mix[name]<.002)mix[name]=0;tracks[name].volume=Math.max(0,Math.min(1,mix[name]));}tracks.driving.playbackRate=1+Math.min(.15,Math.abs(last.velocity||0)/8000);tracks.burnout.playbackRate=1+Math.min(.06,(last.heat||0)*.06);}

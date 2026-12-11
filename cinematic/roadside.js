@@ -10,5 +10,5 @@ const mock={
  local:'<div class="mini-label">Search intent</div><div class="mini-search">⌕ &nbsp; Website development in Hyderabad</div><div class="mini-result"><small>INRISHI</small><strong>Websites designed to move business forward.</strong><i></i><i></i></div>',
  contact:'<div class="mini-statement"><small>THE NEXT CHAPTER</small><strong>Let&apos;s build<br>something.</strong><span>INRISHI ↗</span></div>'
 };
-export function buildRoadside(){for(const el of document.querySelectorAll('.journey .system-visual')){const key=el.dataset.system;el.innerHTML=`<div class="display-frame" aria-hidden="true"><div class="display-top"><i></i><span>${labels[key]||'INRISHI'}</span><small>INRISHI</small></div><div class="display-inner ${key}">${mock[key]||''}</div></div>`;}
+export function buildRoadside(){for(const el of document.querySelectorAll('.journey .system-visual')){const key=el.dataset.system;if(el.querySelector('img'))continue;el.innerHTML=`<div class="display-frame" aria-hidden="true"><div class="display-top"><i></i><span>${labels[key]||'INRISHI'}</span><small>INRISHI</small></div><div class="display-inner ${key}">${mock[key]||''}</div></div>`;}
 }
