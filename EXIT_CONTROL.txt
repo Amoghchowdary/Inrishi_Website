@@ -1,11 +1,22 @@
-INRISHI MAIN V114
-Static preflight: 39/39 passed.
-V114 source and Pages fixture gates passed.
-Original approved GLB hash verified.
-Actual logo artwork extracted, native dimensions 1254 x 1254.
-Live portfolio screenshots: not bundled; required capture in CI for Kathanika, SARKSH GROW and Incentify.
-Full dependency-backed compilation, audit, WebGL, backend and live acceptance pending CI.
-No production push performed.
-Responsive browser layout (inlined actual markup, CSS and image bytes): 3/3 passed; no horizontal overflow.
-Screenshot injection fixture passed; temporary fixture removed. Missing captures correctly block CI.
-Git staged diff against V113: clean.
+INRISHI V115 - DARK STORYTELLING AND PRODUCT INTELLIGENCE
+Status: Git-ready source candidate; not certified live production.
+
+Completed:
+- Main inherited static checks: 39/39; Partner: 7/7. Additional V115 source gates pass.
+- Prepared Pages fixture checks for both roles (not a compiled production artifact).
+- Six Chromium layout checks with actual packaged markup, CSS and image bytes: no horizontal overflow; progressive loader remains nonblocking; service imagery decoded.
+- Chromium Web Audio isolated playback using the actual bundled WAV recordings: decoded buffers, running audio context, nonzero driving waveform samples and zero gain at stop. Not a full WebGL scene test. Both packages use the same audio implementation and recording bytes.
+- Approved vehicle, original logo, vendor assets and backend V65 integrity checked.
+- Three chapter checkpoints, expanded About methodology, four detailed product specifications with first-party references. Dark gallery, proximity-controlled warm lights and preserved ivory paint motif. No false third-party endorsements.
+- Robots, llms.txt, seo.txt, sitemap, private route boundaries, canonical pages, GTM isolation and terminal custom 404 checked at source and prepared-fixture level.
+
+Blocking CI requirements retained:
+- Full project TypeScript check, npm dependency/security audit, production compilation and live backend health.
+- Genuine portfolio screenshot capture (Kathanika, SARKSH GROW and Incentify required). No live captures bundled; other four are attempted and report failures.
+- Integrated WebGL rendering, flame/smoke, steering, lighting, paint wipe, audio and responsive acceptance on final artifact. Chromium here provides no WebGL context; the isolated audio test is not integrated GPU acceptance. Driving gate now requires observed nonzero post-gain waveform samples and observed wheel rotation changes independently during actual scroll movement, and silence at stop.
+- Windows PowerShell and actual GitHub deployment not executed here. User must confirm media publication rights.
+- Search Console indexing and rankings are not verified. llms.txt and seo.txt are supplemental reference files, not Google ranking controls.
+
+Implementation choices: retain ivory body transition as an artistic chapter motif in dark surroundings; inactive tiles remain readable, active tiles have stronger localized light. Four products use confirmed existing service scope; no unverified specifications, comparison claims or independent citations invented. Original Porsche GLB unchanged. No public ERP added. Original separate Terms/Privacy and portal applications retained.
+
+Git staged diff and ZIP integrity checked externally during packaging; see combined release report.

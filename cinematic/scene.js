@@ -15,20 +15,20 @@ const $=s=>document.querySelector(s);
 const loader=createLoader();
 buildRoadside();
 const audio=createEngineAudio({status:$('#audio-status'),unlock:$('#audio-unlock'),preference:$('#sound-preference')});
-const hero=$('.hero'),stage=$('.hero-stage'),journey=$('.journey'),road=$('.road'),chapters=[...document.querySelectorAll('.road-chapter')];
+const hero=$('.hero'),stage=$('.hero-stage'),journey=$('.journey'),road=$('.road'),chapters=[...document.querySelectorAll('.road-chapter,.day-project')];
 const motion=()=>motionFrame({y:scrollY,heroTop:hero.offsetTop,heroHeight:hero.offsetHeight,stage:stage.getBoundingClientRect(),road:road.getBoundingClientRect(),journey:journey.getBoundingClientRect(),vh:innerHeight,navHeight:0});
 let current=motion(),night={values:[],level:0,index:-1},daylight=0,velocity=0,clock=0,last=performance.now(),lastY=scrollY,heat=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 // Scroll, roadside lighting and audio must work even when the GPU is unavailable.
-function experience(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;clock+=dt;const y=scrollY;velocity=mix(velocity,dt?(y-lastY)/dt:0,.16);lastY=y;current=motion();const carY=current.y+current.h*.5;const d=$(".daylight-zone").getBoundingClientRect();daylight=daylightAt({carY,dayTop:d.top,dayBottom:d.bottom,transition:Math.min(280,innerHeight*.36),progress:current.p});document.documentElement.style.setProperty("--daylight",daylight.toFixed(4));
- night=lightState({carY,centers:chapters.map(c=>{const r=c.getBoundingClientRect();return r.top+r.height/2;}),progress:current.p,range:Math.min(420,Math.max(260,innerHeight*.43))});
+function experience(now){const rawDt=Math.max(0,(now-last)/1000),dt=Math.min(.05,rawDt);last=now;clock+=dt;const y=scrollY;velocity=mix(velocity,dt?(y-lastY)/Math.max(.001,rawDt):0,1-Math.exp(-Math.max(.001,rawDt)*10));lastY=y;current=motion();const carY=current.y+current.h*.5;const d=$(".daylight-zone").getBoundingClientRect();daylight=daylightAt({carY,dayTop:d.top,dayBottom:d.bottom,transition:Math.min(280,innerHeight*.36),progress:current.p});document.documentElement.style.setProperty("--daylight",daylight.toFixed(4));
+ night=lightState({carY,centers:chapters.map(c=>{const r=c.getBoundingClientRect();return r.top+r.height/2;}),progress:current.p,range:Math.min(580,Math.max(340,innerHeight*.58))});
  chapters.forEach((c,i)=>c.style.setProperty('--lit',night.values[i].toFixed(4)));
  // Exhaust heat is updated by the render loop, not by this independent UI RAF.
  audio.update({progress:current.p,velocity,heat,visible:current.fade>.12});$('#progress').textContent=String(Math.round(current.chapter*100)).padStart(2,'0')+'%';
- window.__v114={...(window.__v114||{}),progress:current.p,lightIndex:night.index,lightLevel:night.level,levels:night.values,daylight,audio:audio.state,carY,plate:'91'};requestAnimationFrame(experience);
+ window.__v115={...(window.__v115||{}),progress:current.p,lightIndex:night.index,lightLevel:night.level,levels:night.values,daylight,audio:audio.state,carY,plate:'91'};requestAnimationFrame(experience);
 }requestAnimationFrame(experience);
 init().catch(showFailure);
-function showFailure(e){loader.fail();console.error('Vehicle initialization:',e);const status=$('#render-status');status.hidden=false;status.textContent='Vehicle renderer error: '+String(e?.message||e).slice(0,180)+'. If WebGL is unavailable, check browser graphics acceleration; otherwise see the developer console.';$('#vehicle-layer').style.visibility='hidden';window.__v114={...window.__v114,ready:false,error:String(e?.message||e)};}
+function showFailure(e){loader.fail();console.error('Vehicle initialization:',e);const status=$('#render-status');status.hidden=false;status.textContent='Vehicle renderer error: '+String(e?.message||e).slice(0,180)+'. If WebGL is unavailable, check browser graphics acceleration; otherwise see the developer console.';$('#vehicle-layer').style.visibility='hidden';window.__v115={...window.__v115,ready:false,error:String(e?.message||e)};}
 async function init(){
  const canvas=$('#vehicle'),layer=$('#vehicle-layer'),status=$('#render-status');
  const place=m=>{layer.style.width=`${Math.round(m.w)}px`;layer.style.height=`${Math.round(m.h)}px`;layer.style.transform=`translate3d(${m.x}px,${m.y}px,0)`;layer.style.opacity=m.fade;layer.style.visibility=m.fade>.005?'visible':'hidden';};
@@ -59,22 +59,22 @@ async function init(){
  // Real-time wheel/disc rig and scroll camera. One loaded model, no swapping scenes.
  function update(){const now=performance.now();dt=Math.min(.05,Math.max(0,(now-renderLast)/1000));renderLast=now;frame=current;effectClock+=firstRendered?Math.max(.016,dt):0;heat=exhaustHeat(effectClock,frame.p,velocity,reduced.matches);place(frame);const w=Math.round(frame.w),h=Math.round(frame.h);if(w!==W||h!==H){W=w;H=h;const quality=Math.max(.5,Math.min(2,devicePixelRatio||1,Math.sqrt(4200000/Math.max(1,w*h))));if(Math.abs(quality-pixelScale)>.10&&typeof engine.setHardwareScalingLevel==='function'){engine.setHardwareScalingLevel(1/quality);pixelScale=quality;}engine.resize();fx.resize(w,h);}
   camera.setTarget(center);camera.alpha=frame.alpha;camera.beta=frame.beta;camera.radius=fitRadius(frame);camera.getViewMatrix(true);
-  const drive=driveState({progress:frame.p,velocity,clock});smokeStrength=drive.smoke;const pose=rig.update({drive,progress:frame.p,dt,reduced:reduced.matches});
+  const drive=driveState({progress:frame.p,velocity,clock});smokeStrength=drive.smoke;const pose=rig.update({drive,progress:frame.p,dt,reduced:reduced.matches});if(lastFrontSpin!==null&&Math.abs(drive.frontOmega)>.01&&frame.p>.95&&!reduced.matches){const delta=Math.abs(Math.atan2(Math.sin(pose.frontSpin-lastFrontSpin),Math.cos(pose.frontSpin-lastFrontSpin)));if(delta>.0001){rollingFrames++;rollingDistance+=delta;}}lastFrontSpin=pose.frontSpin;
   const roadBlend=clamp((frame.p-.12)/.88),illum=night.level;
   // Night ambient drops before road entry; the warm source increases only at an active chapter.
-  const lightProfile=lightingProfile({roadBlend,daylight});
+  const lightProfile=lightingProfile({roadBlend,daylight:0});
   scene.environmentIntensity=lightProfile.environment;
   if(Math.abs(daylight-lastDay)>.001||daylight===0&&lastDay!==0||daylight===1&&lastDay!==1){for(const {wipe} of paints)wipe.progress=daylight;lastDay=daylight;}
   applyStudioLighting(studioLights,lightProfile);
   const lampOnRight=innerWidth>760&&(night.index<0||chapters[night.index].classList.contains('left'));
-  const lampRect=chapters[night.index]?.getBoundingClientRect();const offset=lampRect?lampRect.top+lampRect.height*.5-(frame.y+frame.h*.5):0;const lighting=lampPhotometry({level:illum*roadBlend*(1-daylight),offsetPx:offset,roadWidthPx:road.getBoundingClientRect().width,lampRight:lampOnRight});
+  const lampRect=chapters[night.index]?.getBoundingClientRect();const offset=lampRect?lampRect.top+lampRect.height*.5-(frame.y+frame.h*.5):0;const lighting=lampPhotometry({level:illum*roadBlend,offsetPx:offset,roadWidthPx:road.getBoundingClientRect().width,lampRight:lampOnRight});
   streetKey.direction.set(...lighting.direction);streetKey.intensity=lighting.intensity;
-  details.markSceneMutated();window.__v114={...window.__v114,ready:firstRendered,error:null,meshes:drawable.length,riggedNodes:rig.nodeCount,steering:pose,lampDistance:lighting.distance,rearRpm:drive.rpm,slipMps:drive.slipMps,smokeStrength,lightIntensity:streetKey.intensity,environmentIntensity:scene.environmentIntensity,paintMaterials:paints.length,originalMaterialProperties:true,daylight,renderProgress:frame.p,renderDaylight:daylight};
+  details.markSceneMutated();window.__v115={...window.__v115,ready:firstRendered,error:null,meshes:drawable.length,riggedNodes:rig.nodeCount,steering:pose,lampDistance:lighting.distance,rearRpm:drive.rpm,slipMps:drive.slipMps,smokeStrength,lightIntensity:streetKey.intensity,environmentIntensity:scene.environmentIntensity,paintMaterials:paints.length,originalMaterialProperties:true,daylight,renderProgress:frame.p,renderDaylight:daylight,rollingFrames,rollingDistance};
  }
- let frameFailed=false;
+ let frameFailed=false;let rollingFrames=0,rollingDistance=0,lastFrontSpin=null;
  scene.onBeforeRenderObservable.add(()=>{if(frameFailed)return;try{update();}catch(e){frameFailed=true;showFailure(e);}});
- scene.onAfterRenderObservable.add(()=>{if(frameFailed||!frame)return;frameCount++;window.__v114.frameCount=frameCount;window.__v114.activeMeshes=scene.getActiveMeshes().length;window.__v114.heat=heat;if(!firstRendered&&scene.isReady()){firstRendered=true;loader.ready();}window.__v114.ready=firstRendered;if(reduced.matches)return;const viewport=camera.viewport.toGlobal(W,H),matrix=scene.getTransformMatrix();const project=(x,y,z)=>{const q=Vector3.Project(new Vector3(x,y,z),Matrix.Identity(),matrix,viewport);return Number.isFinite(q.x)&&Number.isFinite(q.y)&&q.z>=0&&q.z<=1?q:null;};try{const effects=fx.frame({dt,progress:frame.p,heat,smokeStrength,project,visible:frame.fade>.01});
- const state=window.__v114;state.effects=effects;
+ scene.onAfterRenderObservable.add(()=>{if(frameFailed||!frame)return;frameCount++;window.__v115.frameCount=frameCount;window.__v115.activeMeshes=scene.getActiveMeshes().length;window.__v115.heat=heat;if(!firstRendered&&scene.isReady()){firstRendered=true;loader.ready();}window.__v115.ready=firstRendered;if(reduced.matches)return;const viewport=camera.viewport.toGlobal(W,H),matrix=scene.getTransformMatrix();const project=(x,y,z)=>{const q=Vector3.Project(new Vector3(x,y,z),Matrix.Identity(),matrix,viewport);return Number.isFinite(q.x)&&Number.isFinite(q.y)&&q.z>=0&&q.z<=1?q:null;};try{const effects=fx.frame({dt,progress:frame.p,heat,smokeStrength,project,visible:frame.fade>.01});
+ const state=window.__v115;state.effects=effects;
  if(effects.smokeParticles>0)smokeFrames++;
  if(effects.flames>0){flameFrames++;if(qa&&!window.__cinematicEvidence?.flame){const c=$('#vfx'),pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let lit=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i]>8)lit++;if(lit>0){window.__cinematicEvidence={flame:{png:c.toDataURL('image/png'),litPixels:lit,frame:frameCount,heat,flames:effects.flames}};}}}
  state.effectHistory={flameFrames,smokeFrames,effectClock};

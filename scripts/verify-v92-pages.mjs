@@ -29,4 +29,4 @@ for(const m of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)){const u=new
 const four=read('dist/404.html');need(four.includes('noindex')&&!/location\.replace|\/\?\/|~and~/.test(four),'Invalid prepared custom 404');
 need(read('dist/robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'),'Prepared robots mismatch');
 need(fs.existsSync('dist/.nojekyll'),'Missing .nojekyll');
-console.log(`V114 ${main?'Main':'Partner'} prepared Pages gate passed: ${expected.length} public + ${privateRoutes.length} private routes, canonical, tags, images, relative runtime assets, robots and terminal 404.`);
+console.log(`V115 ${main?'Main':'Partner'} prepared Pages gate passed: ${expected.length} public + ${privateRoutes.length} private routes, canonical, tags, images, relative runtime assets, robots and terminal 404.`);

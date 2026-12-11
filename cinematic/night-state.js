@@ -13,5 +13,5 @@ export function lightState({carY,centers,progress,range=230}){
 export function lampPhotometry({level=0,offsetPx=0,roadWidthPx=200,lampRight=true}){
  const x=(lampRight?1:-1)*3.1,y=4.5,z=offsetPx/Math.max(1,roadWidthPx)*6.8;
  const distance=Math.hypot(x,y,z);const reference=3.1**2+4.5**2;
- return {direction:[-x/distance,-y/distance,-z/distance],intensity:level*3.1*reference/(distance*distance),distance};
+ return {direction:[-x/distance,-y/distance,-z/distance],intensity:level*4.6*reference/(distance*distance),distance};
 }

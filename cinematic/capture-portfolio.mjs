@@ -1,4 +1,4 @@
-// V114: genuine homepage screenshots. Never substitute mockups for completed client work.
+// V115: genuine homepage screenshots. Never substitute mockups for completed client work.
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url)),out=path.join(root,'assets','portfolio');
 const entries=JSON.parse(fs.readFileSync(path.join(root,'portfolio.json'),'utf8'));fs.mkdirSync(out,{recursive:true});

@@ -5,12 +5,14 @@ execFileSync(process.execPath,['scripts/verify-gtm.mjs','dist/index.html'],{stdi
 for(const m of h.matchAll(/(?:src|href)="(\.\/[^"#?]+)"/g))assert(fs.existsSync(path.join('dist',m[1])),m[1]);
 for(const p of (role==='main'?['admin','customer-login','customer-portal']:['login','register','portal'])){const s=read('dist/'+p+'/index.html');assert(s.includes('id="root"')&&s.includes('noindex,nofollow'));}
 for(const p of ['terms.html','privacy.html','partner-terms.html'])assert(read('dist/'+p).includes('href="./"'));
-assert(fs.statSync('dist/cinematic/models/vehicle-91.glb').size>40e6);assert(read('dist/inrishi-config.js').includes('114.0.0'));assert(!read('dist/sitemap.xml').includes('/portal'));assert(fs.existsSync('dist/.nojekyll'));assert(fs.existsSync('dist/404.html'));
-console.log('V114 final Pages artifact passed: cinematic root, tracking, legal files, private route shells and relative assets.');
+assert(fs.statSync('dist/cinematic/models/vehicle-91.glb').size>40e6);assert(read('dist/inrishi-config.js').includes('115.0.0'));assert(!read('dist/sitemap.xml').includes('/portal'));assert(fs.existsSync('dist/.nojekyll'));assert(fs.existsSync('dist/404.html'));
+console.log('V115 final Pages artifact passed: cinematic root, tracking, legal files, private route shells and relative assets.');
 
 const sitemap=read('dist/sitemap.xml');const origin=role==='main'?'https://www.inrishi.in':'https://partner.inrishi.in';
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);for(const url of urls){assert(url.startsWith(origin+'/'));const u=new URL(url);const f=path.join('dist',u.pathname);const file=fs.statSync(f).isDirectory()?path.join(f,'index.html'):f;const page=read(file);assert(!/<meta[^>]+(?:content=["']noindex|name=["']robots["'][^>]+content=["']noindex)/i.test(page),'Indexed URL must not be noindex: '+url);}
 for(const match of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)){const u=new URL(match[1]);assert.equal(u.origin,origin);assert(fs.existsSync(path.join('dist',u.pathname)),'Sitemap image missing '+u.pathname);}
 if(role==='main'){const buyer=read('dist/website-development-company-hyderabad/index.html');assert(buyer.includes('I need to make a website')&&buyer.includes('How much does a business website cost')&&buyer.includes('FAQPage'));assert(!buyer.includes('http-equiv="refresh"'));assert(urls.includes(origin+'/website-development-company-hyderabad'));assert(h.includes('./website-development-company-hyderabad/'));}
 const captures=JSON.parse(read('dist/cinematic/assets/portfolio/manifest.json'));for(const [id,x] of Object.entries(captures)){assert(x.file===id+'.png');assert(fs.existsSync('dist/cinematic/assets/portfolio/'+x.file));assert(h.includes('./cinematic/assets/portfolio/'+x.file),'Capture missing from crawlable home HTML');}
-assert(fs.existsSync('dist/favicon.png'));assert(h.includes('logo-small.webp')&&h.includes('service-photo'));console.log('V114 final sitemap, service content, branding and portfolio image references passed.');
+assert(fs.existsSync('dist/favicon.png'));assert(h.includes('logo-small.webp')&&h.includes('service-photo'));console.log('V115 final sitemap, service content, branding and portfolio image references passed.');
+
+for(const f of ["robots.txt","llms.txt","seo.txt","sitemap.xml","404.html"])assert(fs.existsSync("dist/"+f));assert(read("dist/llms.txt").includes("Product references and delivery"));assert.equal((h.match(/class="chapter-checkpoint"/g)||[]).length,3);assert.equal((h.match(/class="specialities"/g)||[]).length,5);

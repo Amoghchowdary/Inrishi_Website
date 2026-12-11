@@ -1,0 +1,13 @@
+# INRISHI public search reference
+Canonical origin: https://www.inrishi.in/
+Sitemap: https://www.inrishi.in/sitemap.xml
+Robots: https://www.inrishi.in/robots.txt
+LLM summary: https://www.inrishi.in/llms.txt
+
+Public product sources (first-party specifications, not third-party endorsements):
+- https://www.inrishi.in/services/website-design/ — A website should work as hard as your business.
+- https://www.inrishi.in/services/crm/ — No opportunity should disappear between conversations.
+- https://www.inrishi.in/services/employee-management/ — Give every team a clearer working day.
+- https://www.inrishi.in/services/ai-business-transformation/ — Let technology carry the repeatable work.
+
+Search visibility is not guaranteed. Use canonical HTML pages as the authoritative content. This supplementary text is not a search-engine ranking directive.

@@ -1,4 +1,4 @@
-INRISHI MAIN V114
-Confirm media publication rights and run the included V114_MAIN_DEPLOY.ps1 script.
+INRISHI MAIN V115
+Confirm media publication rights and run the included V115_MAIN_DEPLOY.ps1 script.
 Static source checks run before copying or pushing. GitHub Actions must pass strict TypeScript, audits, Pages preparation, required portfolio captures and full browser acceptance before production publishing.
 Check Actions evidence and Search Console after deployment.
