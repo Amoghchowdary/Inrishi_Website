@@ -1,7 +1,7 @@
 {
-  "name": "inrishi-website-v115-main-production",
+  "name": "inrishi-website-v116-main-production",
   "private": true,
-  "version": "115.0.0",
+  "version": "116.0.0",
   "type": "module",
   "scripts": {
     "check:config": "node scripts/check-config.mjs",
@@ -54,9 +54,9 @@
     "verify:v92-source": "node scripts/verify-v92-source.mjs",
     "verify:v92-pages": "node scripts/verify-v92-pages.mjs",
     "verify:static": "node scripts/verify-v92-static.mjs",
-    "verify:v115-source": "node scripts/verify-v115-source.mjs",
+    "verify:v116-source": "node scripts/verify-v116-source.mjs",
     "prepare:cinematic": "node scripts/prepare-cinematic.mjs",
-    "verify:v115-pages": "node scripts/verify-v115-pages.mjs",
+    "verify:v116-pages": "node scripts/verify-v116-pages.mjs",
     "capture:portfolio": "node cinematic/capture-portfolio.mjs",
     "verify:animation-logic": "node scripts/verify-animation-logic.mjs"
   },

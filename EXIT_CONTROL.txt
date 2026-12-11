@@ -1,22 +1,31 @@
-INRISHI V115 - DARK STORYTELLING AND PRODUCT INTELLIGENCE
-Status: Git-ready source candidate; not certified live production.
+INRISHI V116 - SCROLL / AUDIO RELIABILITY RELEASE
+Status: Git-ready production candidate, not certified live deployment.
 
-Completed:
-- Main inherited static checks: 39/39; Partner: 7/7. Additional V115 source gates pass.
-- Prepared Pages fixture checks for both roles (not a compiled production artifact).
-- Six Chromium layout checks with actual packaged markup, CSS and image bytes: no horizontal overflow; progressive loader remains nonblocking; service imagery decoded.
-- Chromium Web Audio isolated playback using the actual bundled WAV recordings: decoded buffers, running audio context, nonzero driving waveform samples and zero gain at stop. Not a full WebGL scene test. Both packages use the same audio implementation and recording bytes.
-- Approved vehicle, original logo, vendor assets and backend V65 integrity checked.
-- Three chapter checkpoints, expanded About methodology, four detailed product specifications with first-party references. Dark gallery, proximity-controlled warm lights and preserved ivory paint motif. No false third-party endorsements.
-- Robots, llms.txt, seo.txt, sitemap, private route boundaries, canonical pages, GTM isolation and terminal custom 404 checked at source and prepared-fixture level.
+V115 failure evidence: both deployments reported failure of the cinematic browser acceptance step. The supplied Main log shows prior model/mesh, smoke, exhaust, steering, lighting and ivory-transition assertions were reached successfully. The failing condition was drivingFrames > 0 and drivingSamples > 0; the audio context was running but phase was stopped. This is not proof that WebGL initialization failed. The school DNS warning was a separate, nonblocking portfolio capture issue.
 
-Blocking CI requirements retained:
-- Full project TypeScript check, npm dependency/security audit, production compilation and live backend health.
-- Genuine portfolio screenshot capture (Kathanika, SARKSH GROW and Incentify required). No live captures bundled; other four are attempted and report failures.
-- Integrated WebGL rendering, flame/smoke, steering, lighting, paint wipe, audio and responsive acceptance on final artifact. Chromium here provides no WebGL context; the isolated audio test is not integrated GPU acceptance. Driving gate now requires observed nonzero post-gain waveform samples and observed wheel rotation changes independently during actual scroll movement, and silence at stop.
-- Windows PowerShell and actual GitHub deployment not executed here. User must confirm media publication rights.
-- Search Console indexing and rankings are not verified. llms.txt and seo.txt are supplemental reference files, not Google ranking controls.
+Changes:
+- Scroll movement is sampled on delivered scroll input, UI frames and an independent timer; slow GPU rendering no longer dilutes a delivered movement over an unbounded time interval. Velocity decays and reaches zero when stopped.
+- On the road, wheel/disc angular travel follows actual signed scroll displacement rather than a clamped frame interval. Original burnout, turn, body geometry, materials and VFX remain in place.
+- Driving audio continues using original recordings, with measured nonzero post-gain waveform evidence and silence at rest. Observe actual samples before altering gain; no fabricated telemetry.
+- Browser acceptance uses one-direction scrolling with actual renderer-frame and scroll-event acknowledgement rather than rapid oscillating timers. Independent real audio and wheel evidence remain required; mandatory browser acceptance is NOT bypassed. CI time budget is increased to 35 minutes for three viewports on software GPU; assertion timeouts remain bounded.
+- School portfolio anchor, display label and capture manifest now use https://www.srivasishtavidyalay.in/. Wrong-domain cached screenshot metadata is rejected. School capture remains best-effort; three core actual screenshots are mandatory. No fabricated captures bundled.
+- V115 dark theme, original logo and Porsche, product stories, checkpoints, SEO files, legal pages, GTM isolation and V65 backend contract retained.
 
-Implementation choices: retain ivory body transition as an artistic chapter motif in dark surroundings; inactive tiles remain readable, active tiles have stronger localized light. Four products use confirmed existing service scope; no unverified specifications, comparison claims or independent citations invented. Original Porsche GLB unchanged. No public ERP added. Original separate Terms/Privacy and portal applications retained.
+Executed checks:
+- Main 39/39 and Partner 7/7 inherited static checks, additional V116 source assertions, including slow-frame scroll, reverse, exact stop and wheel travel mathematics.
+- Both final Pages preparation fixture checks, including crawlable routes, search files, separate legal pages and asset paths. Fixtures use a placeholder compiled entry, not a full Vite compilation, and are excluded from release archives.
+- Six real Chromium UI/scroll/Web Audio tests at three viewports per site. Used packaged source and exact WAV bytes embedded in browser because HTTP navigation is blocked here; excluded WebGL renderer. Exercised actual scroll events, simulated main-thread stalls, measured real post-gain waveform, stop gain and reverse direction. All six passed.
+  INRISHI_WEBSITE_V116_MAIN 1440x900: 32768 observed nonzero-waveform sample count; stop gain=0; reverse PASS; page errors=0.
+  INRISHI_WEBSITE_V116_MAIN 820x1180: 37376 observed nonzero-waveform sample count; stop gain=0; reverse PASS; page errors=0.
+  INRISHI_WEBSITE_V116_MAIN 390x844: 39936 observed nonzero-waveform sample count; stop gain=0; reverse PASS; page errors=0.
+  INRISHI_PARTNER_V116 1440x900: 31232 observed nonzero-waveform sample count; stop gain=0; reverse PASS; page errors=0.
+  INRISHI_PARTNER_V116 820x1180: 36352 observed nonzero-waveform sample count; stop gain=0; reverse PASS; page errors=0.
+  INRISHI_PARTNER_V116 390x844: 39936 observed nonzero-waveform sample count; stop gain=0; reverse PASS; page errors=0.
 
-Git staged diff and ZIP integrity checked externally during packaging; see combined release report.
+Not certified in this environment:
+- Full WebGL integrated acceptance, actual GPU material/steering visual quality, full dependency-backed build and security audit. Chromium WebGL2 returned no context; direct browser navigation blocked by administrator policy; npm registry and school URL DNS lookup failed. School domain is user-provided, not independently confirmed reachable.
+- Genuine external portfolio screenshot acquisition, live Google indexing, live backend submissions, Windows PowerShell execution, GitHub Actions and production deployment.
+- The CI browser gate is syntax checked, not executed end-to-end here. Do not infer complete production success from these local tests. No repository push or live-site change was performed.
+- Publish the model and recordings only after confirming rights.
+
+External archive and staged diff checks are recorded in the combined release report.

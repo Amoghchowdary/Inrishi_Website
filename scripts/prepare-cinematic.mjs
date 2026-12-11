@@ -26,4 +26,4 @@ for(const route of publicRoutes){const file=path.join(dist,route,'index.html'),p
 let sitemap=read('dist/sitemap.xml');const legal=['/terms.html','/privacy.html',...(role==='partner'?['/partner-terms.html']:[])];sitemap=sitemap.replace('</urlset>',legal.map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>');fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap);
 fs.copyFileSync('public/llms.txt',path.join(dist,'llms.txt'));
 fs.copyFileSync('public/seo.txt',path.join(dist,'seo.txt'));
-console.log('V115 cinematic homepage, original private routes, and indexable service information installed.');
+console.log('V116 cinematic homepage, original private routes, and indexable service information installed.');

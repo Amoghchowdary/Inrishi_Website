@@ -29,3 +29,12 @@ const {exhaustHeat}=await import('../cinematic/exhaust-state.js');
 for(const dt of [.016,.033,.05]){let t=0,peaks=0;for(let i=0;i<Math.ceil(9.2/dt);i++){t+=dt;if(exhaustHeat(t,0,0)>.5)peaks++;}assert(peaks>0);}
 assert(exhaustHeat(.75,0,0)>.9);assert.equal(exhaustHeat(.75,1,0),0);assert.equal(exhaustHeat(.75,0,0,true),0);assert.equal(exhaustHeat(.75,.5,0),0);
 console.log('PASS: render-clock exhaust cycles, stopped and reduced-motion suppression.');
+
+const {createScrollMotion}=await import('../cinematic/scroll-motion.js');
+const sampler=createScrollMotion(0,0);assert.equal(sampler.sample(0,100).velocity,0);
+for(const now of [1200,2400,3600]){const next=sampler.sample(now/10,now);assert(next.velocity>200);assert(sampler.sample(next.position,now+50).velocity>200);}
+assert.equal(sampler.sample(360,4150).velocity,0);assert(sampler.sample(240,4200).velocity<0);assert.equal(sampler.sample(240,4800).velocity,0);
+const school=JSON.parse(fs.readFileSync('cinematic/portfolio.json')).find(x=>x.id==='school');assert.equal(school.url,'https://www.srivasishtavidyalay.in/');assert(fs.readFileSync('cinematic/home.html','utf8').includes(school.url));
+console.log('PASS: slow-frame scroll sampling, direction, stop, and corrected school URL.');
+
+const {roadTravelRadians}=await import('../cinematic/steering.js');assert.equal(roadTravelRadians(0),0);assert(Math.abs(roadTravelRadians(100)-1.8)<1e-9);assert.equal(roadTravelRadians(-100),-roadTravelRadians(100));assert(Math.abs(roadTravelRadians(50)+roadTravelRadians(50)-roadTravelRadians(100))<1e-9);assert(!fs.readFileSync('cinematic/home.html','utf8').includes('srivasistavidyalaya.in'));console.log('PASS: road angular travel is independent of GPU cadence; school display label and destination are consistent.');

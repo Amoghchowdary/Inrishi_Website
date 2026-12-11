@@ -1,3 +1,3 @@
-# INRISHI V115 production candidate
+# INRISHI V116 production candidate
 
-Dark cinematic experience, chapter checkpoints, expanded product and engineering specifications, and first-party reference links. Web Audio playback with separate live sample evidence and wheel-motion acceptance. Existing logo, vehicle, backend V65, legal pages and tracking retained. Full CI and live visual acceptance required.
+Preserves V115 design, approved model, products, SEO and backend V65. Corrects scroll-driven audio and wheel travel, CI input sequencing and school URL. Required WebGL and audio CI acceptance remains mandatory. See EXIT_CONTROL.txt for evidence and limitations.

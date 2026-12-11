@@ -17,4 +17,4 @@ need(html.includes('GTM-WSCMN3T2'),"Main GTM missing after SEO changes");
 need(llms.includes("INRISHI PRIVATE LIMITED")&&llms.includes("AI automation")&&llms.includes("CRM software"),"llms.txt entity/service summary incomplete");
 need(about.includes("Hyderabad")&&about.includes("Telangana 502307"),"Factual geographic company page missing");
 for(const [name,src] of [["CRM",crm],["EMS",ems],["AI",ai],["Website",web]]){need(src.includes("COMMON QUESTIONS")||src.includes("SeoServiceSections"),`${name} answer-oriented content missing`);need(src.includes("India")||src.includes("Indian"),`${name} India relevance missing`)}
-if(errors.length){console.error(errors.map(x=>`ERROR: ${x}`).join("\n"));process.exit(1)}console.log("V115 Main SEO gate passed: focused product/entity SEO preserved without unauthorized Industries route.");
+if(errors.length){console.error(errors.map(x=>`ERROR: ${x}`).join("\n"));process.exit(1)}console.log("V116 Main SEO gate passed: focused product/entity SEO preserved without unauthorized Industries route.");

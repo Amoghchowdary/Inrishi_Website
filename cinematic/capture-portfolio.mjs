@@ -1,10 +1,10 @@
-// V115: genuine homepage screenshots. Never substitute mockups for completed client work.
+// V116: genuine homepage screenshots. Never substitute mockups for completed client work.
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url)),out=path.join(root,'assets','portfolio');
 const entries=JSON.parse(fs.readFileSync(path.join(root,'portfolio.json'),'utf8'));fs.mkdirSync(out,{recursive:true});
 const manifestPath=path.join(out,'manifest.json');let manifest={};try{manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'))}catch{}
 const isPNG=b=>b.length>16000&&b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))&&b.readUInt32BE(16)>=1440&&b.readUInt32BE(20)>=900;
-for(const [id,x] of Object.entries(manifest)){try{if(!entries.some(e=>e.id===id)||x.file!==id+'.png'||!isPNG(fs.readFileSync(path.join(out,x.file))))delete manifest[id]}catch{delete manifest[id]}}
+for(const [id,x] of Object.entries(manifest)){try{if(!entries.some(e=>e.id===id&&new URL(e.url).hostname.replace(/^www\./,'')===new URL(x.url).hostname.replace(/^www\./,''))||x.file!==id+'.png'||!isPNG(fs.readFileSync(path.join(out,x.file))))delete manifest[id]}catch{delete manifest[id]}}
 const reports=[];let browser;
 try{
  const mod=process.env.INRISHI_PLAYWRIGHT;if(!mod)throw Error('Browser tooling path not configured; run with INRISHI_PLAYWRIGHT.');
