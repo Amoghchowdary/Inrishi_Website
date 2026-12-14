@@ -1,0 +1,7 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {gunzipSync} from 'node:zlib';import {createHash} from 'node:crypto';
+const dir='cinematic/models/',a=fs.readFileSync(dir+'vehicle-91.glb'),gz=fs.readFileSync(dir+'vehicle-runtime.glb.gz'),b=gunzipSync(gz),m=JSON.parse(fs.readFileSync(dir+'runtime-integrity.json'));const sha=x=>createHash('sha256').update(x).digest('hex');
+assert.equal(sha(a),m.sourceSHA256);assert.equal(sha(b),m.runtimeSHA256);assert.equal(sha(gz),m.compressedSHA256);assert(gz.length<a.length*.7);
+function parse(x){assert.equal(x.toString('ascii',0,4),'glTF');assert.equal(x.readUInt32LE(8),x.length);const n=x.readUInt32LE(12);return [JSON.parse(x.toString('utf8',20,20+n)),x.subarray(28+n)];}const [j1,d1]=parse(a),[j2,d2]=parse(b);
+for(const k of Object.keys(j1))if(k!=='bufferViews'&&k!=='buffers')assert.deepEqual(j1[k],j2[k],k);
+const changed=j1.images[0].bufferView;let preserved=0;for(let i=0;i<j1.bufferViews.length;i++){const v=j1.bufferViews[i],w=j2.bufferViews[i],x=d1.subarray(v.byteOffset||0,(v.byteOffset||0)+v.byteLength),y=d2.subarray(w.byteOffset||0,(w.byteOffset||0)+w.byteLength);if(i===changed){assert.equal(y.readUInt32BE(16),1024);assert.equal(y.readUInt32BE(20),1024);assert.notEqual(sha(x),sha(y));}else{assert.equal(sha(x),sha(y),'bufferView '+i);preserved++;}}
+console.log(`PASS: ${preserved}/51 unchanged buffer views; all geometry, hierarchy and materials preserved; runtime transfer ${gz.length} bytes vs ${a.length}.`);
