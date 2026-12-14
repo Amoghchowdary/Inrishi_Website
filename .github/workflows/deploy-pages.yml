@@ -1,4 +1,4 @@
-name: Deploy INRISHI Main V118 Production
+name: Deploy INRISHI Main V119 Production
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
         run: npm run preflight
       - name: Prepare GitHub Pages artifact
         run: npm run prepare:pages -- "$SITE_DOMAIN"
-      - name: Verify V118 single-production artifact topology
+      - name: Verify V119 single-production artifact topology
         shell: bash
         run: |
           set -euo pipefail
@@ -53,10 +53,10 @@ jobs:
           ! grep -Eq "location\.replace|/\?/|~and~" dist/404.html
           for p in services about-inrishi sample-work contact admin customer-login customer-portal; do test -f "dist/$p/index.html"; done
           for p in industries services/books-customization services/custom-software services/saas-products r; do test ! -e "dist/$p"; done
-      - name: Verify V118 prepared Pages artifact
+      - name: Verify V119 prepared Pages artifact
         run: npm run verify:v92-pages
-      - name: Verify V118 cinematic source
-        run: npm run verify:v118-source
+      - name: Verify V119 cinematic source
+        run: npm run verify:v119-source
       - name: Install isolated browser acceptance tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/inrishi-browser" --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
@@ -70,8 +70,8 @@ jobs:
         run: node scripts/verify-portfolio.mjs
       - name: Prepare single-page cinematic release
         run: npm run prepare:cinematic
-      - name: Verify final V118 Pages artifact
-        run: npm run verify:v118-pages
+      - name: Verify final V119 Pages artifact
+        run: npm run verify:v119-pages
       - name: Required cinematic browser acceptance (WebGL, audio and scroll)
         timeout-minutes: 35
         env:
@@ -125,7 +125,7 @@ jobs:
           done
           echo "Production smoke test passed with strict 404 topology."
           config=$(curl --fail --silent --show-error --location --max-time 20 "$URL/inrishi-config.js")
-          [[ "$config" == *118.0.0* ]] || { echo "Live V118 runtime missing"; exit 1; }
+          [[ "$config" == *119.0.0* ]] || { echo "Live V119 runtime missing"; exit 1; }
           robots=$(curl --fail --silent --show-error --location --max-time 20 "$URL/robots.txt")
           [[ "$robots" == *OAI-SearchBot* && "$robots" == *sitemap.xml* ]]
           for f in llms.txt seo.txt; do

@@ -33,7 +33,7 @@ const hero=$('.hero'),stage=$('.hero-stage'),journey=$('.journey'),road=$('.road
 const motion=()=>motionFrame({y:scrollY,heroTop:hero.offsetTop,heroHeight:hero.offsetHeight,stage:stage.getBoundingClientRect(),road:road.getBoundingClientRect(),journey:journey.getBoundingClientRect(),vh:innerHeight,navHeight:0});
 let current=motion(),night={values:[],level:0,index:-1},daylight=0,velocity=0,clock=0,last=performance.now(),heat=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const syncReveal=()=>document.documentElement.classList.toggle('cinematic-proximity',!reduced.matches&&!window.__v118?.error);syncReveal();reduced.addEventListener('change',syncReveal);
+const syncReveal=()=>document.documentElement.classList.toggle('cinematic-proximity',!reduced.matches&&!window.__v119?.error);syncReveal();reduced.addEventListener('change',syncReveal);
 // Scroll, roadside lighting and audio must work even when the GPU is unavailable.
 const scrollMotion=createScrollMotion(scrollY,performance.now());
 let motionSample=scrollMotion.sample(scrollY,performance.now());
@@ -51,10 +51,10 @@ function experience(now){const rawDt=Math.max(0,(now-last)/1000),dt=Math.min(.05
  chapters.forEach((c,i)=>{c.style.setProperty('--lit',night.values[i].toFixed(4));c.classList.toggle('car-near',night.values[i]>.06);});
  // Exhaust heat is updated by the render loop, not by this independent UI RAF.
  $('#progress').textContent=String(Math.round(current.chapter*100)).padStart(2,'0')+'%';
- window.__v118={...(window.__v118||{}),progress:current.p,lightIndex:night.index,lightLevel:night.level,levels:night.values,daylight,audio:audio.state,motionSample,carY,plate:'91'};requestAnimationFrame(experience);
+ window.__v119={...(window.__v119||{}),progress:current.p,lightIndex:night.index,lightLevel:night.level,levels:night.values,daylight,audio:audio.state,motionSample,carY,plate:'91'};requestAnimationFrame(experience);
 }requestAnimationFrame(experience);
 init().catch(showFailure);
-function showFailure(e){document.documentElement.classList.remove('cinematic-proximity');console.error('Vehicle initialization:',e);const status=$('#render-status');status.hidden=true;$('#vehicle-layer').style.visibility='hidden';window.__v118={...window.__v118,ready:false,error:String(e?.message||e)};}
+function showFailure(e){document.documentElement.classList.remove('cinematic-proximity');console.error('Vehicle initialization:',e);const status=$('#render-status');status.hidden=true;$('#vehicle-layer').style.visibility='hidden';window.__v119={...window.__v119,ready:false,error:String(e?.message||e)};}
 async function init(){
  const canvas=$('#vehicle'),layer=$('#vehicle-layer'),status=$('#render-status');
  const place=m=>{layer.style.width=`${Math.round(m.w)}px`;layer.style.height=`${Math.round(m.h)}px`;layer.style.transform=`translate3d(${m.x}px,${m.y}px,0)`;layer.style.opacity=m.fade;layer.style.visibility=m.fade>.005?'visible':'hidden';};
@@ -92,12 +92,12 @@ async function init(){
   const lampOnRight=innerWidth>760&&(night.index<0||chapters[night.index].classList.contains('left'));
   const lampRect=chapters[night.index]?.getBoundingClientRect();const offset=lampRect?lampRect.top+lampRect.height*.5-(frame.y+frame.h*.5):0;const lighting=lampPhotometry({level:illum*roadBlend,offsetPx:offset,roadWidthPx:road.getBoundingClientRect().width,lampRight:lampOnRight});
   streetKey.direction.set(...lighting.direction);streetKey.intensity=lighting.intensity;
-  details.markSceneMutated();window.__v118={...window.__v118,ready:firstRendered,error:null,meshes:drawable.length,riggedNodes:rig.nodeCount,steering:pose,lampDistance:lighting.distance,rearRpm:drive.rpm,slipMps:drive.slipMps,smokeStrength,lightIntensity:streetKey.intensity,environmentIntensity:scene.environmentIntensity,paintMaterials:paints.length,paintMode:"original-red",modelSource,originalMaterialProperties:true,daylight,renderProgress:frame.p,renderDaylight:daylight,rollingFrames,rollingDistance};
+  details.markSceneMutated();window.__v119={...window.__v119,ready:firstRendered,error:null,meshes:drawable.length,riggedNodes:rig.nodeCount,steering:pose,lampDistance:lighting.distance,rearRpm:drive.rpm,slipMps:drive.slipMps,smokeStrength,lightIntensity:streetKey.intensity,environmentIntensity:scene.environmentIntensity,paintMaterials:paints.length,paintMode:"original-red",modelSource,originalMaterialProperties:true,daylight,renderProgress:frame.p,renderDaylight:daylight,rollingFrames,rollingDistance};
  }
  let frameFailed=false;let rollingFrames=0,rollingDistance=0,lastFrontSpin=null,lastRenderY=scrollY,lastRenderProgress=current.p;
  scene.onBeforeRenderObservable.add(()=>{if(frameFailed)return;try{update();}catch(e){frameFailed=true;showFailure(e);}});
- scene.onAfterRenderObservable.add(()=>{if(frameFailed||!frame)return;frameCount++;window.__v118.frameCount=frameCount;window.__v118.activeMeshes=scene.getActiveMeshes().length;window.__v118.heat=heat;if(!firstRendered&&scene.isReady()){firstRendered=true;window.__v118.firstRenderMs=Math.round(performance.now());layer.classList.add("vehicle-revealed");}window.__v118.ready=firstRendered;if(reduced.matches)return;const viewport=camera.viewport.toGlobal(W,H),matrix=scene.getTransformMatrix();const project=(x,y,z)=>{const q=Vector3.Project(new Vector3(x,y,z),Matrix.Identity(),matrix,viewport);return Number.isFinite(q.x)&&Number.isFinite(q.y)&&q.z>=0&&q.z<=1?q:null;};try{const effects=fx.frame({dt,progress:frame.p,heat,smokeStrength,project,visible:frame.fade>.01});
- const state=window.__v118;state.effects=effects;
+ scene.onAfterRenderObservable.add(()=>{if(frameFailed||!frame)return;frameCount++;window.__v119.frameCount=frameCount;window.__v119.activeMeshes=scene.getActiveMeshes().length;window.__v119.heat=heat;if(!firstRendered&&scene.isReady()){firstRendered=true;window.__v119.firstRenderMs=Math.round(performance.now());layer.classList.add("vehicle-revealed");}window.__v119.ready=firstRendered;if(reduced.matches)return;const viewport=camera.viewport.toGlobal(W,H),matrix=scene.getTransformMatrix();const project=(x,y,z)=>{const q=Vector3.Project(new Vector3(x,y,z),Matrix.Identity(),matrix,viewport);return Number.isFinite(q.x)&&Number.isFinite(q.y)&&q.z>=0&&q.z<=1?q:null;};try{const effects=fx.frame({dt,progress:frame.p,heat,smokeStrength,project,visible:frame.fade>.01});
+ const state=window.__v119;state.effects=effects;
  if(effects.smokeParticles>0)smokeFrames++;
  if(effects.flames>0){flameFrames++;if(qa&&!window.__cinematicEvidence?.flame){const c=$('#vfx'),pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let lit=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i]>8)lit++;if(lit>0){window.__cinematicEvidence={flame:{png:c.toDataURL('image/png'),litPixels:lit,frame:frameCount,heat,flames:effects.flames}};}}}
  state.effectHistory={flameFrames,smokeFrames,effectClock};

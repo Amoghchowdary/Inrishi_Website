@@ -1,1 +1,1 @@
-V118 production candidate. See accompanying release exit-control report. Full compilation and integrated WebGL acceptance are mandatory in CI; not verified in this environment.
+V119: automotive crimson gradient, grouped crawlable footer, existing V118 runtime model and portal preserved. See external exit-control report for verified results and limitations.
