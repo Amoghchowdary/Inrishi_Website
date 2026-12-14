@@ -122,7 +122,7 @@
 
 #cinematic-announcement:not([hidden]){padding:10px 20px;background:#2e1218;color:white;text-align:center;position:relative;z-index:40}[hidden]{display:none!important}
 
-/* V117: responsive native imagery, non-blocking cinematic loading, and readable content. */
+/* V118: responsive native imagery, non-blocking cinematic loading, and readable content. */
 .hero-brand .brandmark,.footer-main .brandmark{width:clamp(64px,6.2vw,94px);height:clamp(64px,6.2vw,94px);border-radius:8px;flex:none}.hero-brand .brandmark img,.footer-main .brandmark img{object-fit:contain}.hero-brand{top:clamp(16px,2.2vh,28px)}.hero-brand strong{letter-spacing:.18em}.hero-copy p{max-width:35rem;line-height:1.65}.hero-copy h1{letter-spacing:-.055em}.hero-copy{max-width:calc(100% - 2 * var(--edge))}.hero-copy p{font-size:clamp(15px,1.25vw,20px)}
 #vehicle-loader{inset:auto;right:var(--edge);bottom:clamp(65px,9vh,100px);width:min(360px,calc(100vw - 2 * var(--edge)));padding:17px 19px;border:1px solid #a98c6055;border-radius:12px;z-index:20;background:#100e11ed;box-shadow:0 12px 50px #0006;pointer-events:none}.loader-inner{width:100%;gap:12px}.loader-brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.04em;text-align:left}.loader-brand img{width:48px;height:48px;border-radius:5px}.loader-heading{font-size:11px}.vehicle-loading{overflow:initial}.loader-inner #load-track{margin:9px 10px}.loader-inner #load-wheel{width:34px;height:34px}.journey .road-card{opacity:calc(.68 + .32 * var(--lit));filter:none;background:radial-gradient(ellipse at 25% 0%,#30271f,#151416 62%,#101113);border-color:#a188635f}.journey .road-card .card-copy p{color:#d5d2ce;line-height:1.65}.journey .road-card h2{line-height:1.08;letter-spacing:-.045em}.journey .road-card:focus-within,.journey .road-card:hover{opacity:1}.service-photo{display:block;position:relative;overflow:hidden;min-height:0;padding:0!important;border:1px solid #ffffff1b;border-radius:9px;margin:0 18px 15px;background:#080a0e}.service-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .45s ease}.road-card:hover .service-photo img{transform:scale(1.025)}.visual-caption{position:absolute;bottom:0;right:0;color:#ece7df;font-size:9px;background:#08090bd9;padding:5px 8px;border-top-left-radius:5px}.service-detail-link{display:inline-block;margin-top:12px;color:#f3d49f;font-size:13px;font-weight:600}.service-detail-link:hover{text-decoration:underline}.day-project .project-preview:has(img){aspect-ratio:16/10;background:#15191b}.day-project .project-preview img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.project-description{font-size:12px;line-height:1.5;color:#475354;margin:6px 0 0}.day-project .project-preview:has(.project-fallback){min-height:110px}.project-fallback{padding:18px}.day-project .project-tile{max-width:100%}.day-intro h2{letter-spacing:-.055em}.day-intro p{line-height:1.6}.road-card .chapter-details{border-color:#9c896044}.chapter-expanded p{line-height:1.55}.footer-main{align-items:center}.footer-bottom a:hover{text-decoration:underline}
 @media(max-width:760px){.hero-brand .brandmark{width:58px;height:58px}.hero-brand{top:12px}.hero-copy{top:17%;max-width:calc(100% - 32px)}.hero-copy h1{font-size:clamp(36px,9.2vw,62px)}.hero-copy p{font-size:14px;line-height:1.5}.hero-stage{top:53%}.hero-bottom{font-size:9px}.service-photo{margin:0 10px 12px}.visual-caption{font-size:7px}.project-description{font-size:11px}#vehicle-loader{bottom:62px;padding:12px;max-width:260px}.loader-brand img{width:36px;height:36px}.loader-inner{gap:8px}.footer-main{align-items:flex-start}}
@@ -132,7 +132,7 @@
 @media(min-width:1181px){.hero-copy{width:35.5%}}
 @media(min-width:761px) and (max-width:1180px){.hero-stage{top:55%;bottom:7%}}
 
-/* V117: continuous dark gallery, soft light pools and chapter-level wayfinding. */
+/* V118: continuous dark gallery, soft light pools and chapter-level wayfinding. */
 .daylight-zone,.scene-transition,.product-zone{background:#08090b!important;color:#f5f3ef!important}
 .daylight-zone .day-intro,.day-intro h2,.day-intro p,.day-intro .kicker,.zone-intro p{color:#e9e4db!important}
 .day-project{position:relative;--lit:0;--lamp-x:calc(50% + var(--road)/2);isolation:isolate}
@@ -148,7 +148,7 @@
 .scene-transition{height:clamp(92px,15vh,160px)}.story-lead{font-weight:600;color:#fff!important}.specialities{margin:14px 0;display:grid;gap:10px}.specialities>div{padding:10px 0;border-top:1px solid #ffffff17}.specialities dt{font-size:14px;font-weight:700;color:#f2e1c4}.specialities dd{margin:5px 0 0;font-size:13px;line-height:1.55;color:#dedbd6}.chapter-expanded h3{font-size:15px;margin:12px 0;color:#fff}.scope-note,.product-source{font-size:12px;color:#d1c7b5;line-height:1.5}.product-source a{color:#f0ce95;text-decoration:underline;text-underline-offset:3px}.zone-intro p{font-size:13px;line-height:1.5}.road-chapter{padding-block:22px}.day-project .project-preview img{object-fit:contain;background:#08090b}.day-project .project-fallback{color:#f5efe6}
 @media(max-width:760px){.chapter-checkpoint{left:calc(var(--road) + 24px)}.specialities dt{font-size:13px}.specialities dd{font-size:12px}.day-project{--lamp-x:calc(var(--road) + 3px)}.day-project.right{--lamp-x:calc(var(--road) + 3px)}}
 
-/* V117 — red Porsche, high-contrast gallery, continuous single asphalt layer. */
+/* V118 — red Porsche, high-contrast gallery, continuous single asphalt layer. */
 .hero{background:linear-gradient(105deg,#0c0c0f 0%,#15161a 35%,#4b4d50 42%,#e8e8e5 57%,#fafaf7 100%)!important}
 .hero-copy h1,.hero-copy p,.hero-copy .kicker,.hero-copy a{color:#fff!important}.hero-copy .kicker{letter-spacing:.13em}
 .hero-brand{color:#fff}.hero-bottom{background:#101114e8;border-color:#ffffff24;color:#fff!important;padding-inline:12px;border-radius:8px}.hero-bottom a,.hero-bottom span{color:#fff!important}
@@ -170,3 +170,32 @@
 @media(prefers-reduced-motion:reduce){#vehicle-layer.vehicle-revealed canvas{animation:none}}
 
 .journey .road .lane{background:repeating-linear-gradient(180deg,#e0e0da 0 25px,transparent 25px 70px)!important;opacity:.80}
+
+/* V118: bright red/white brand, proximity-only exhibits; no visible sound controls. */
+:root{color-scheme:light;--bg:#fff9f8;--red:#bd1729}
+body{background:#fff9f8;color:#352326}
+body[data-cinematic-site] .hero{background:radial-gradient(ellipse at 77% 52%,#ff9b9c 0%,#df394b 36%,transparent 70%),linear-gradient(120deg,#991327,#bd1c34 58%,#f15a60)!important}
+.hero-copy h1,.hero-copy p,.hero-copy .kicker,.hero-copy a,.hero-brand,.hero-brand small{color:#fff!important}
+.hero-bottom{background:#a51129e8!important;border-color:#ffffff55!important;color:white!important}
+.hero .cta{background:#fff!important;color:#a51227!important;border-color:#fff!important;box-shadow:0 12px 30px #8f112c33}
+.hero .cta span{color:#a51227!important}
+.journey{background:#fff6f4!important;color:#37252a!important}
+.journey .road{background:linear-gradient(90deg,#4e5055 0%,#5c5e63 5%,#414349 10%,#42444a 90%,#5c5e63 95%,#4e5055 100%)!important;border-inline-color:#b8a5a5!important;box-shadow:0 0 0 3px #ead0ce!important}
+.journey-top>span,.chapter-checkpoint,.day-intro,.zone-intro{background:#a9162c!important;color:#fff!important;border-color:#ba2438!important}
+.chapter-checkpoint span{color:#fff!important;border-color:#ffffff88!important}
+.journey .road-card,.day-project .project-tile{color:#352326!important;background:radial-gradient(ellipse at 18% 0%,rgba(255,210,193,calc(.20 + .38 * var(--lit))),transparent 74%),#fff!important;border:1px solid #e9b7b8!important;box-shadow:0 12px 32px #98223518,0 0 40px rgba(220,58,76,calc(.22 * var(--lit)))!important;opacity:1;filter:none}
+.journey .road-card .card-copy h2,.day-project .project-label strong,.journey .road-card .story-lead,.chapter-expanded h3{color:#a5162b!important;text-shadow:none!important}
+.journey .road-card .card-copy p,.specialities dd,.scope-note,.product-source,.day-project .project-description{color:#493639!important}
+.journey .road-card .kicker,.specialities dt,.product-source a,.day-project .project-label small{color:#a5162b!important}
+.specialities>div{border-top:1px solid #e8cacc!important}.day-project .project-label,.project-fallback{background:#fff!important;color:#5b3039!important}.day-project .project-preview:has(.project-fallback){background:#fff1f1!important;color:#5b3039!important}
+.journey .road-card .chapter-expanded{background:transparent!important}.journey .road-card input,.journey .road-card textarea,.journey .road-card select{background:#fff!important;color:#352326!important;border-color:#d9aeb1!important}.journey .road-card label{color:#58343d!important}
+.story-title{display:inline;text-decoration:none;transition:color .2s}.story-title span{font-size:.45em;vertical-align:middle;white-space:nowrap}.story-title:hover,.story-title:focus-visible{color:#d6223c!important;text-decoration:underline;text-underline-offset:4px}
+html.cinematic-proximity .journey .road-chapter:not(.car-near):not(:focus-within) .road-card,html.cinematic-proximity .journey .day-project:not(.car-near):not(:focus-within) .project-tile{opacity:0!important;pointer-events:none!important;transform:translateY(14px) scale(.985)!important}
+html.cinematic-proximity .journey .road-chapter.car-near .road-card,html.cinematic-proximity .journey .day-project.car-near .project-tile,html.cinematic-proximity .journey .road-chapter:focus-within .road-card,html.cinematic-proximity .journey .day-project:focus-within .project-tile{opacity:1!important;pointer-events:auto!important}
+.journey .road-card,.journey .project-tile{transition:opacity .36s ease,transform .36s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease!important}
+body[data-cinematic-site] footer{background:#a9162c!important;color:#fff!important}body[data-cinematic-site] footer p,body[data-cinematic-site] footer a,body[data-cinematic-site] footer small,body[data-cinematic-site] footer span{color:#fff!important}
+.service-reading{color:#352326!important}.service-reading a{color:#a5162b!important}.service-reading .cta{color:#fff!important;background:#a9162c!important}
+#audio-unlock,#sound-preference{display:none!important}
+@media(prefers-reduced-motion:reduce){.journey .road-card,.journey .project-tile{transition:none!important}}
+
+body:not([data-cinematic-site]):has(.service-reading){background:#fff6f4!important;color:#352326!important}

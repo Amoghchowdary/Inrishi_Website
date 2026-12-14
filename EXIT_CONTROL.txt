@@ -1,1 +1,1 @@
-V117 release candidate. Original GLB retained; compressed runtime uses a 1024px repeated paint micro-normal. No loading card; original red paint; continuous road. See combined report. Full integrated CI not yet verified.
+V118 production candidate. See accompanying release exit-control report. Full compilation and integrated WebGL acceptance are mandatory in CI; not verified in this environment.

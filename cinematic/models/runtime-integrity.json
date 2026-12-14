@@ -1,10 +1,10 @@
 {
   "sourceBytes": 53153592,
   "runtimeBytes": 41994736,
-  "transferBytes": 27990606,
+  "transferBytes": 23451141,
   "sourceSHA256": "04d29fc1b80662f0091581e8edd59bc231171f00e2d5b81c8bbf1ceb4e6d340b",
   "runtimeSHA256": "e2b76c80eb6906cf7a8b440f2fa1e52b59a924d132ef855f6c1f2296bb879c85",
-  "compressedSHA256": "b940c267584c19b10de0d96f1593ba2dd538c72ddb70e35c457bc464c1c7d59a",
+  "compressedSHA256": "84a3197cbc0dfe4188cebf2e9294b46714ef6df061a68bc6c7ff16f4c9800c97",
   "changedImageIndex": 0,
   "sourceNormalMap": [
     4096,
@@ -13,5 +13,7 @@
   "runtimeNormalMap": [
     1024,
     1024
-  ]
+  ],
+  "previousTransferBytes": 27990606,
+  "encoding": "byte-delta-shuffle-gzip-v1"
 }

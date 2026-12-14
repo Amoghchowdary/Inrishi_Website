@@ -2,12 +2,12 @@ import fs from "node:fs";
 
 const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
 const sites = {
-  "inrishi-website-v117-main-production": ["Main", "GTM-WSCMN3T2", "GTM-NH8FPTZF"],
-  "inrishi-partner-v117-production": ["Partner", "GTM-NH8FPTZF", "GTM-WSCMN3T2"],
+  "inrishi-website-v118-main-production": ["Main", "GTM-WSCMN3T2", "GTM-NH8FPTZF"],
+  "inrishi-partner-v118-production": ["Partner", "GTM-NH8FPTZF", "GTM-WSCMN3T2"],
 };
 const site = sites[pkg.name];
-if (!site || pkg.version !== "117.0.0") {
-  throw new Error("Expected an INRISHI V117 production package.");
+if (!site || pkg.version !== "118.0.0") {
+  throw new Error("Expected an INRISHI V118 production package.");
 }
 const [label, expected, forbidden] = site;
 const html = fs.readFileSync(process.argv[2] || "index.html", "utf8").replace(/<!--[\s\S]*?-->/g, "");
